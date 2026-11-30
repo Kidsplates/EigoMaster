@@ -163,13 +163,16 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
 .rmsg{font-weight:800;font-size:18px;margin-top:6px}
 .rbest{color:var(--accent2);font-weight:800;font-size:14px;margin-top:6px;min-height:1.2em}
 .slist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.slist li{background:#fff;border-radius:14px;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;box-shadow:0 2px 0 var(--line)}
+.slist li{background:#fff;border-radius:14px;padding:8px 12px;display:flex;flex-wrap:nowrap;align-items:center;gap:8px 10px;box-shadow:0 2px 0 var(--line)}
+.slist li>span{min-width:0}
+.slist .times{white-space:nowrap}
 .slist li svg.wi{width:42px;height:42px;flex:none}
 .slist .nm{font-weight:700;font-size:20px}
 .slist .jm{font-weight:800;font-size:13.5px;color:var(--sub)}
 .slist .jm rt{font-size:.55em}
+.slist .times + .sm{margin-left:0}
 .slist .times{margin-left:auto;font-weight:800;color:var(--ng);font-size:13px}
-.slist .sm{border:0;background:#E8F2FC;color:#2F5F9E;border-radius:999px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.slist .sm{margin-left:auto;border:0;background:#E8F2FC;color:#2F5F9E;border-radius:999px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
 .slist .sm svg{width:20px;height:20px}
 .empty{color:var(--sub);text-align:center;padding:18px;background:#fff;border-radius:14px}
 
