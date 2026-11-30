@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>えいごマスター</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF7E8; --ink:#24324A; --sub:#647089; --navy:#1F3A5F; --card:#fff; --line:#EADFC8;
+  --accent:#2BA84A; --accent2:#F08A24; --ok:#1F9D63; --ng:#E0484B;
+  --c1:#E8504A; --c2:#F2B200; --c3:#3E8EDE;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'M PLUS Rounded 1c',system-ui,-apple-system,'Hiragino Maru Gothic ProN',sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh}
+button{font-family:inherit}
+ruby rt{font-weight:700;color:var(--sub);font-size:.5em}
+.hidden{display:none!important}
+.en{font-family:'Andika','M PLUS Rounded 1c',sans-serif;letter-spacing:.01em}
+
+/* header */
+.topbar{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.topbar::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:5px;background:linear-gradient(90deg,var(--c1) 0 33.3%,var(--c2) 33.3% 66.6%,var(--c3) 66.6%)}
+.logo{display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font-weight:800;font-size:17px;cursor:pointer;padding:2px 4px;white-space:nowrap;min-width:0}
+.logo .mk{width:30px;height:28px;flex:none}
+.spacer{flex:1}
+.tbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 14px;min-height:44px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;position:relative;flex:none}
+.tbtn .ti{width:18px;height:18px;flex:none}
+.tbtn .st{display:none;position:absolute;right:-4px;top:-5px;background:var(--ng);color:#fff;border-radius:6px;padding:0 5px;font-size:10.5px;font-weight:800;line-height:1.5;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tbtn[aria-pressed="false"]{background:transparent;border-style:dashed;color:#AEB9C9}
+.tbtn[aria-pressed="false"] .st{display:inline-block}
+.tbtn .ti .on{display:inline}.tbtn .ti .off{display:none}
+.tbtn[aria-pressed="false"] .ti .on{display:none}.tbtn[aria-pressed="false"] .ti .off{display:inline}
+@media (max-width:380px){.logo{font-size:14.5px;gap:6px}.tbtn{padding:6px 9px}.tbtn .ti{display:none}.topbar{gap:6px;padding:8px 8px}}
+main{max-width:820px;margin:0 auto;padding:22px 14px 48px}
+.screen{display:none}
+.screen.on{display:block;animation:fadein .25s ease-out}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:22px;margin:4px 0 14px}
+h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;padding:15px 18px;font-weight:800;font-size:18px;cursor:pointer;color:var(--ink);background:#fff;box-shadow:0 4px 0 var(--line),0 8px 16px rgba(36,50,74,.06);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 4px 0 #1d7f36,0 8px 16px rgba(43,168,74,.18)}
+.btn.orange{background:var(--accent2);color:#fff;box-shadow:0 4px 0 #b9600f,0 8px 16px rgba(240,138,36,.18)}
+.btn.navy{background:var(--navy);color:#fff;box-shadow:0 4px 0 #0f2238}
+.btn.ghost{background:transparent;box-shadow:none;border:2px solid var(--line);font-size:15px;padding:11px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn .ic{width:30px;height:30px;flex:none}
+.btn .ic svg{width:30px;height:30px}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.linkbtn{background:none;border:0;color:var(--sub);font-weight:700;font-size:13px;text-decoration:underline;cursor:pointer;display:block;margin:14px auto 0}
+
+/* title */
+.hero{background:#fff;border-radius:24px;padding:18px 18px 22px;box-shadow:0 10px 30px rgba(36,50,74,.08);text-align:center;position:relative;overflow:hidden}
+.hero svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.hero .sub{margin:6px 0 0;color:var(--sub);font-weight:700;font-size:14px}
+.hero h1{margin:4px 0 0;font-size:clamp(30px,8vw,44px);font-weight:800;letter-spacing:.02em;line-height:1.15}
+.hero h1 small{display:inline-block;margin-left:8px;font-size:.42em;background:var(--accent2);color:#fff;border-radius:8px;padding:3px 8px;vertical-align:middle}
+.hero .bob{animation:bob 2.4s ease-in-out infinite}
+.hero .bob.d1{animation-delay:.4s}.hero .bob.d2{animation-delay:.8s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.menu{display:grid;gap:12px;margin-top:18px}
+.stat{text-align:center;color:var(--sub);font-size:13px;margin-top:16px}
+.cnt{background:var(--ng);color:#fff;border-radius:999px;font-size:13px;padding:1px 8px;margin-left:4px}
+
+/* course */
+.seg{display:flex;background:#fff;border-radius:14px;padding:4px;gap:4px;box-shadow:0 2px 0 var(--line)}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:15px;color:var(--sub);cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.seg-note{font-size:12.5px;color:var(--sub);margin:8px 2px 0;min-height:1.4em;line-height:1.6}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.course{position:relative;text-align:left;border:0;border-radius:18px;background:#fff;padding:16px 16px 14px 22px;cursor:pointer;box-shadow:0 4px 0 var(--line),0 8px 16px rgba(36,50,74,.05);overflow:hidden;transition:transform .08s;color:var(--ink);font-family:inherit}
+.course:active{transform:translateY(3px)}
+.course::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--stripe)}
+.course .t{font-size:19px;font-weight:800;display:block}
+.course .d{font-size:12.5px;color:var(--sub);display:block;margin-top:4px;line-height:1.6}
+.course .best{position:absolute;right:12px;top:12px;font-size:12px;font-weight:800;color:var(--accent2)}
+.course:disabled{opacity:.5;cursor:default}
+
+/* quiz */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.qno{font-weight:800;font-size:15px;white-space:nowrap}
+.pbar{flex:1;height:10px;background:#fff;border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--line)}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#80C241);border-radius:99px;transition:width .3s}
+.qscore{font-weight:800;color:var(--ok);white-space:nowrap}
+.qcard{background:#fff;border-radius:20px;padding:14px 16px 16px;box-shadow:0 8px 20px rgba(36,50,74,.07);text-align:center;position:relative}
+.qtag{position:absolute;left:14px;top:12px;font-size:12px;font-weight:800;color:#fff;background:var(--navy);border-radius:8px;padding:3px 9px}
+.qtag rt{color:#fff;opacity:.85}
+.qtimer{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 0}
+.qtimer i{display:block;height:100%;background:var(--accent2);width:100%}
+.qpic{width:min(46vw,180px);height:min(46vw,180px);margin:22px auto 0;display:block}
+.qpic.pop{animation:pop .3s ease-out}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.qword{font-size:clamp(38px,11vw,56px);font-weight:700;margin:30px 0 4px;line-height:1.2;word-break:break-word}
+.qbig{font-size:clamp(60px,18vw,96px);font-weight:700;margin:26px 0 0;line-height:1.1}
+.qtext{font-size:clamp(16px,4.4vw,19px);font-weight:800;color:var(--sub);margin-top:6px;line-height:1.8;text-wrap:balance}
+.qtext rt{font-size:.55em}
+.say{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:#E8F2FC;color:#2F5F9E;border-radius:999px;font-weight:800;font-size:15px;padding:8px 16px;min-height:44px;cursor:pointer;margin-top:8px}
+.say svg{width:22px;height:22px}
+.say.big{font-size:18px;padding:14px 26px;margin-top:30px}
+.say.big svg{width:30px;height:30px}
+.say:active{transform:translateY(2px)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.opt{min-height:66px;border:0;border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--line),0 6px 12px rgba(36,50,74,.05);font-weight:700;font-size:clamp(19px,5.2vw,24px);color:var(--ink);cursor:pointer;padding:8px 10px;line-height:1.25;word-break:break-word;font-family:inherit;transition:transform .08s}
+.opt.en{font-family:'Andika','M PLUS Rounded 1c',sans-serif}
+.opt.ja{font-weight:800;font-size:clamp(16px,4.4vw,20px)}
+.opt.ja rt{font-size:.55em}
+.opt:active{transform:translateY(3px)}
+.opt.ok{background:var(--ok);color:#fff;box-shadow:0 4px 0 #157049}
+.opt.ok rt{color:#fff}
+.opt.ng{background:var(--ng);color:#fff;box-shadow:0 4px 0 #a52e31}
+.opt.ng rt{color:#ffe3e3}
+.opt.dim{opacity:.4}
+.opt:disabled{cursor:default}
+.opts.pics .opt{min-height:0;aspect-ratio:1/1;padding:8px;display:grid;place-items:center}
+.opts.pics .opt svg{width:80%;height:80%}
+.opts.pics .opt.ok,.opts.pics .opt.ng{color:var(--ink)}
+.opts.pics .opt.ok{background:#E6F6EE;box-shadow:0 0 0 4px var(--ok)}
+.opts.pics .opt.ng{background:#FDE8E8;box-shadow:0 0 0 4px var(--ng)}
+.opts.letters .opt{font-size:clamp(34px,10vw,46px);min-height:84px}
+/* spelling */
+.slots{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+.sword{display:flex;flex-wrap:nowrap;justify-content:center;gap:4px;--w:min(44px,calc((100vw - 28px - (var(--n) - 1) * 4px) / var(--n)))}
+.slot{width:var(--w);height:52px;flex:none;border-radius:10px;border:2px dashed var(--line);background:var(--bg);display:grid;place-items:center;font-size:min(32px,calc(var(--w) * .72));font-weight:700;color:var(--ink);cursor:pointer;padding:0;font-family:'Andika',sans-serif}
+.slot.f{border-style:solid;border-color:#B9C6D6;background:#fff}
+.slot.given{border-style:solid;border-color:var(--line);background:#F4EEDF;color:var(--sub);cursor:default}
+.slot.ok{border-color:var(--ok);background:#E6F6EE}
+.slot.ng{border-color:var(--ng);background:#FDE8E8}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.tile{width:clamp(44px,12.5vw,56px);height:clamp(48px,13vw,60px);border:0;border-radius:12px;background:#fff;box-shadow:0 4px 0 var(--line);font-size:clamp(24px,7.4vw,32px);font-weight:700;color:var(--ink);cursor:pointer;font-family:'Andika',sans-serif}
+.tile:disabled{opacity:.25;cursor:default;box-shadow:none}
+.tile:active{transform:translateY(3px)}
+.sprow{display:flex;gap:10px;margin-top:14px}
+.sprow .btn{font-size:15px;padding:11px}
+
+.feedback{margin-top:16px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 20px rgba(36,50,74,.08);border-top:7px solid var(--ok)}
+.feedback.ng{border-top-color:var(--ng)}
+.fb-res{font-size:24px;font-weight:800;color:var(--ok)}
+.feedback.ng .fb-res{color:var(--ng)}
+.fb-word{display:flex;align-items:center;gap:12px;margin-top:8px}
+.fb-word svg.wi{width:72px;height:72px;flex:none}
+.fb-word .w{font-size:30px;font-weight:700;line-height:1.2}
+.fb-word .j{font-size:16px;font-weight:800;color:var(--sub);line-height:1.8}
+.fb-word .j rt{font-size:.55em}
+.fb-exp{margin-top:8px;line-height:1.9;font-size:15.5px}
+.fb-exp rt{font-size:.55em}
+.fb-exp .note{margin-top:6px;background:#FFF7E8;border-radius:12px;padding:8px 12px}
+.feedback .btn{margin-top:14px}
+.flash{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);font-size:84px;pointer-events:none;z-index:60;animation:flash .5s ease-out forwards}
+@keyframes flash{0%{opacity:0;transform:translate(-50%,-40%) scale(.6)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+
+/* result */
+.rcard{background:#fff;border-radius:24px;padding:24px 18px;text-align:center;box-shadow:0 10px 30px rgba(36,50,74,.08)}
+.stars{font-size:40px;letter-spacing:6px;color:#F5B301}
+.rscore{font-size:46px;font-weight:800;margin-top:4px}
+.rscore small{font-size:20px;color:var(--sub)}
+.rmsg{font-weight:800;font-size:18px;margin-top:6px}
+.rbest{color:var(--accent2);font-weight:800;font-size:14px;margin-top:6px;min-height:1.2em}
+.slist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.slist li{background:#fff;border-radius:14px;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;box-shadow:0 2px 0 var(--line)}
+.slist li svg.wi{width:42px;height:42px;flex:none}
+.slist .nm{font-weight:700;font-size:20px}
+.slist .jm{font-weight:800;font-size:13.5px;color:var(--sub)}
+.slist .jm rt{font-size:.55em}
+.slist .times{margin-left:auto;font-weight:800;color:var(--ng);font-size:13px}
+.slist .sm{border:0;background:#E8F2FC;color:#2F5F9E;border-radius:999px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.slist .sm svg{width:20px;height:20px}
+.empty{color:var(--sub);text-align:center;padding:18px;background:#fff;border-radius:14px}
+
+/* zukan */
+.zprog{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 2px 0 var(--line);margin-bottom:12px;font-weight:800;font-size:15px}
+.zprog b{font-size:20px;color:var(--accent2)}
+.zprog rt{font-size:.55em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:0;background:#fff;border-radius:999px;padding:6px 12px;min-height:44px;font-weight:800;font-size:13.5px;color:var(--sub);cursor:pointer;box-shadow:0 2px 0 var(--line);font-family:inherit}
+.chip rt{font-size:.55em}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff}
+.chip[aria-pressed="true"] rt{color:#fff}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.wcell{border:2px solid transparent;background:#fff;border-radius:16px;padding:8px 4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;color:var(--ink);box-shadow:0 2px 0 var(--line);position:relative}
+.wcell svg{width:58px;height:58px}
+.wcell .w{font-family:'Andika',sans-serif;font-size:16px;font-weight:700;line-height:1.2;text-align:center;word-break:break-word}
+.wcell .j{font-size:11px;font-weight:800;color:var(--sub);line-height:1.4;text-align:center}
+.wcell .j rt{font-size:.6em}
+.wcell.sel{border-color:var(--accent2);background:#FFF1DE}
+.wcell.np{justify-content:center;min-height:110px}
+.wcell.np .w{font-size:16px}
+.wcell .gotm{position:absolute;right:6px;top:4px;color:#F5B301;font-size:14px}
+.zinfo{position:relative;margin-top:12px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 6px 18px rgba(36,50,74,.1);border-left:7px solid var(--accent2);display:flex;gap:12px;align-items:flex-start}
+.zinfo svg.wi{width:84px;height:84px;flex:none}
+.zinfo .x{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--sub);border-radius:12px}
+.zinfo .nm{font-size:28px;font-weight:700;line-height:1.2;padding-right:36px}
+.zinfo .jm{font-size:16px;font-weight:800;color:var(--sub);margin-top:2px}
+.zinfo .jm rt,.zinfo .ex rt{font-size:.55em}
+.zinfo .ex{font-size:14.5px;line-height:1.85;margin-top:4px}
+.credit{font-size:11.5px;color:var(--sub);margin-top:24px;line-height:1.7}
+.credit a{color:var(--sub)}
+@media (max-width:420px){main{padding:16px 10px 40px}.opts{gap:8px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="logo" id="btn-home" aria-label="タイトルへ"><svg class="mk" viewBox="0 0 30 28"><path d="M4 2 H26 Q29 2 29 5 V17 Q29 20 26 20 H13 L6 26 L8 20 H4 Q1 20 1 17 V5 Q1 2 4 2Z" fill="#fff"/><text x="15" y="16.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1F3A5F" font-family="Andika,sans-serif">Aa</text></svg>えいごマスター</button>
+  <span class="spacer"></span>
+  <button class="tbtn" id="tg-furi" aria-pressed="true" aria-label="ふりがな"><span>ふりがな</span><b class="st">オフ</b></button>
+  <button class="tbtn" id="tg-sound" aria-pressed="true" aria-label="おと"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><g class="on"><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g><g class="off"><path d="M16 9l5 6M21 9l-5 6"/></g></svg><span>おと</span><b class="st">オフ</b></button>
+</header>
+<main>
+  <section class="screen on" id="scr-title">
+    <div class="hero">
+      <svg id="hero-svg" viewBox="0 0 340 170" aria-hidden="true"></svg>
+      <p class="sub" id="hero-sub"></p>
+      <h1>えいごマスター</h1>
+    </div>
+    <div class="menu">
+      <button class="btn primary" id="btn-play"><span class="ic" id="ic-play"></span>クイズであそぶ</button>
+      <button class="btn orange" id="btn-zukan"><span class="ic" id="ic-zukan"></span>ことばずかん</button>
+      <button class="btn" id="btn-weak"><span class="ic" id="ic-weak"></span>にがてリスト<span class="cnt hidden" id="weak-cnt">0</span></button>
+    </div>
+    <p class="stat" id="stat"></p>
+  </section>
+
+  <section class="screen" id="scr-course">
+    <h2>むずかしさ</h2>
+    <div class="seg" id="seg-diff">
+      <button data-d="easy" aria-pressed="false">かんたん</button>
+      <button data-d="normal" aria-pressed="true">ふつう</button>
+      <button data-d="hard" aria-pressed="false">むずかしい</button>
+    </div>
+    <p class="seg-note" id="diff-note"></p>
+    <h2 style="margin-top:22px">あそびかたをえらぼう</h2>
+    <div class="course-grid" id="course-grid"></div>
+  </section>
+
+  <section class="screen" id="scr-quiz">
+    <div class="qhead">
+      <span class="qno" id="q-no">1 / 10</span>
+      <div class="pbar"><i id="q-bar"></i></div>
+      <span class="qscore" id="q-score">⭕ 0</span>
+    </div>
+    <div class="qcard">
+      <span class="qtag" id="q-tag"></span>
+      <div id="q-main"></div>
+      <div class="qtext" id="q-text"></div>
+      <div class="qtimer hidden" id="q-timer"><i id="q-timer-bar"></i></div>
+    </div>
+    <div id="q-choices"></div>
+    <div class="feedback hidden" id="q-fb">
+      <div class="fb-res" id="fb-res"></div>
+      <div id="fb-body"></div>
+      <button class="btn navy" id="btn-next">つぎへ ▶</button>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-result">
+    <div class="rcard">
+      <div class="stars" id="r-stars"></div>
+      <div class="rscore" id="r-score"></div>
+      <div class="rmsg" id="r-msg"></div>
+      <div class="rbest" id="r-best"></div>
+    </div>
+    <h3 id="r-wrong-h">まちがえたことば</h3>
+    <ul class="slist" id="r-wrong"></ul>
+    <div class="menu">
+      <button class="btn primary" id="btn-retry">もういちど</button>
+      <div class="row">
+        <button class="btn" id="btn-course2">あそびかたをかえる</button>
+        <button class="btn" id="btn-title2">タイトルへ</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-zukan">
+    <h2>ことばずかん</h2>
+    <div class="zprog" id="z-prog"></div>
+    <div class="chips" id="z-cats"></div>
+    <div class="wgrid" id="z-grid"></div>
+    <div class="zinfo hidden" id="z-info"></div>
+    <p class="credit" id="credit"></p>
+  </section>
+
+  <section class="screen" id="scr-weak">
+    <h2>にがてリスト</h2>
+    <p style="color:var(--sub);font-size:14px;margin-top:-6px;line-height:1.8" data-r="クイズでまちがえたことばがたまります。ふくしゅうで{正解|せいかい}するとへっていきます。"></p>
+    <div class="row" style="margin:12px 0 16px">
+      <button class="btn primary" id="btn-weak-play">ふくしゅうする</button>
+      <button class="btn ghost" id="btn-weak-clear">リストをけす</button>
+    </div>
+    <ul class="slist" id="weak-list"></ul>
+  </section>
+
+</main>
+
+<script id="word-data" type="application/json">/*__WORDS__*/</script>
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- data ---------- */
+const WORDS = JSON.parse($('#word-data').textContent).words;
+const W = Object.fromEntries(WORDS.map(w => [w.id, w]));
+// カテゴリ（ずかんの並びもこの順）
+const CATS = {
+  color: { n: 'いろ' }, num: { n: 'かず' }, shape: { n: 'かたち' }, weather: { n: '{天気|てんき}' },
+  fruit: { n: 'くだもの・やさい' }, food: { n: 'たべもの・のみもの' }, animal: { n: 'どうぶつ' }, sport: { n: 'スポーツ' },
+  body: { n: 'からだ' }, feel: { n: 'きもち・ようす' }, school: { n: '{学校|がっこう}でつかうもの' }, clothes: { n: 'ふく' },
+  thing: { n: 'みのまわり' }, day: { n: '{曜日|ようび}' }, place: { n: '{学校|がっこう}の{場所|ばしょ}' },
+};
+// nx：たがいに選択肢に並べないもの（どちらも正解に見えるもの）。片方にだけ書いてあっても両方向に効かせる
+WORDS.forEach(w => (w.nx || []).forEach(o => { const t = W[o]; if (t) { t.nx = t.nx || []; if (!t.nx.includes(w.id)) t.nx.push(w.id); } }));
+const isNx = (a, b) => (a.nx || []).includes(b.id);
+const hasPic = w => !w.np;
+const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
+const SAME_SHAPE = 'cosvwxz';   // 大文字と小文字がほぼ同じ形（ふつう・むずかしいでは出さない）
+// 形がにている文字（ABCあわせの「ふつう」「むずかしい」で使う）
+const LOOK = { b: 'dpqh', d: 'bpq', p: 'qbd', q: 'pgd', m: 'nw', n: 'mhu', u: 'nv', v: 'uwy', w: 'vm', i: 'jl', j: 'ig', l: 'it', h: 'nb', f: 't', t: 'fl', g: 'qy', y: 'gv', a: 'od', e: 'co', c: 'eo', o: 'ca', r: 'n', s: 'z', z: 's', k: 'x', x: 'k' };
+
+/* ---------- storage ---------- */
+const store = {
+  key: 'eigo-master-v1',
+  d: { furi: true, sound: true, diff: 'normal', weak: {}, best: {}, got: {}, seen: {}, seenTick: 0, optc: {} },
+  load() { try { const v = JSON.parse(localStorage.getItem(this.key) || 'null'); if (v) Object.assign(this.d, v); } catch (e) { } this.d.sound = true; },   // おとは開くたびにオンから始める
+  save() { try { localStorage.setItem(this.key, JSON.stringify(this.d)); } catch (e) { } },
+};
+store.load();
+
+/* ---------- sound（効果音） ---------- */
+let actx = null;
+function audioCtx() {
+  if (!actx) {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    actx = new AC();
+    try { const b = actx.createBuffer(1, 1, 22050), src = actx.createBufferSource(); src.buffer = b; src.connect(actx.destination); src.start(0); } catch (e) { }
+  }
+  if (actx.state !== 'running') { try { actx.resume(); } catch (e) { } }
+  return actx;
+}
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (store.d.sound) audioCtx(); }, { capture: true, passive: true }));
+function playNotes(kind) {
+  const t = actx.currentTime + .01;
+  const notes = kind === 'ok' ? [[784, 0], [1047, .1]] : kind === 'ng' ? [[262, 0], [196, .13]] : kind === 'fan' ? [[523, 0], [659, .12], [784, .24], [1047, .36]] : [[880, 0]];
+  notes.forEach(([f, dt]) => {
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = kind === 'ng' ? 'square' : 'triangle'; o.frequency.value = f;
+    const peak = kind === 'ng' ? .06 : kind === 'tap' ? .05 : .16;
+    g.gain.setValueAtTime(.0001, t + dt); g.gain.exponentialRampToValueAtTime(peak, t + dt + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dt + .24);
+    o.connect(g).connect(actx.destination); o.start(t + dt); o.stop(t + dt + .26);
+  });
+}
+function beep(kind) {
+  if (!store.d.sound) return;
+  try { const c = audioCtx(); if (!c) return; if (c.state === 'running') playNotes(kind); else c.resume().then(() => playNotes(kind)).catch(() => { }); } catch (e) { }
+}
+
+/* ---------- 読み上げ（端末の音声合成） ---------- */
+const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let enVoice = null, voicesKnown = false;
+function loadVoices() {
+  if (!TTS) return;
+  const vs = speechSynthesis.getVoices(); if (!vs.length) return;
+  voicesKnown = true;
+  const en = vs.filter(v => /^en[-_]/i.test(v.lang) || v.lang === 'en');
+  enVoice = en.find(v => /en[-_]US/i.test(v.lang) && v.localService) || en.find(v => /en[-_]US/i.test(v.lang)) || en.find(v => /en[-_]GB/i.test(v.lang)) || en[0] || null;
+  if (curScreen === 'course') renderCourses();
+}
+if (TTS) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+// 英語の声が使えるか（声の一覧がまだ来ていない端末は、使えるものとして扱う）
+const canSpeak = () => TTS && (!voicesKnown || !!enVoice);
+// force：おとがオフでも読む（🔊 を押したときと、きいてえらぼう）
+function say(text, force) {
+  if (!canSpeak() || (!force && !store.d.sound)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = enVoice ? enVoice.lang : 'en-US'; if (enVoice) u.voice = enVoice;
+    u.rate = .8; u.pitch = 1;
+    speechSynthesis.speak(u);
+  } catch (e) { }
+}
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+const sayBtn = (text, cls = '', label = 'きく') => `<button class="say ${cls}" data-say="${esc(text)}">${SPK}${label}</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); say(b.dataset.say, true); } }, true);
+
+/* ---------- ruby ---------- */
+const R = s => esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g, (_, a, b) => store.d.furi ? `<ruby>${a}<rt>${b}</rt></ruby>` : a);
+const plain = s => String(s).replace(/\{([^|}]+)\|([^}]+)\}/g, '$1');
+function applyStatic() { $$('[data-r]').forEach(e => { e.innerHTML = R(e.dataset.r); }); }
+
+/* ---------- illustrations ---------- */
+/*__ICONS__*/
+const STROKE = '#4A3A2E';
+const COLOR_HEX = { red: '#E8483F', blue: '#3E7FDE', green: '#3DAA5C', yellow: '#F7D531', pink: '#F49AC1', black: '#2B2B2B', white: '#FFFFFF', orange_c: '#F39A1E', purple: '#8A55B8', brown: '#8A5A34' };
+// 形の絵は、色のことば（red・blue…）と取りちがえないよう、色のことばに無い灰色1色にそろえる
+const SHAPE_FILL = '#B4BEC9';
+const SHAPES = {
+  circle: `<circle cx="50" cy="50" r="36"/>`,
+  triangle: `<path d="M50 12 L90 84 H10Z"/>`,
+  square: `<rect x="16" y="16" width="68" height="68" rx="3"/>`,
+  rectangle: `<rect x="6" y="28" width="88" height="46" rx="3"/>`,
+  star: `<path d="M50 8 L61 38 L93 38 L67 57 L77 89 L50 70 L23 89 L33 57 L7 38 L39 38Z"/>`,
+  heart: `<path d="M50 88 Q10 62 10 36 Q10 14 30 14 Q44 14 50 28 Q56 14 70 14 Q90 14 90 36 Q90 62 50 88Z"/>`,
+  diamond: `<path d="M50 6 L80 50 L50 94 L20 50Z"/>`,
+};
+function iconBody(w) {
+  if (w.c === 'color') return `<path d="M50 12 Q66 10 76 22 Q90 26 88 44 Q96 60 82 72 Q76 90 56 86 Q40 94 28 82 Q10 80 12 62 Q4 46 18 34 Q24 14 50 12Z" fill="${COLOR_HEX[w.id]}"/>`;
+  if (w.c === 'num') { const n = w.ja, fs = n.length > 1 ? 50 : 62; return `<rect x="8" y="12" width="84" height="76" rx="16" fill="#FFFFFF"/><text x="50" y="${50 + fs * .36}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#2F5F9E" stroke="none" font-family="Andika,'M PLUS Rounded 1c',sans-serif">${n}</text>`; }
+  if (w.c === 'shape') return `<g fill="${SHAPE_FILL}">${SHAPES[w.id]}</g>`;
+  const ic = EG_ICONS[w.ic || w.id] || TB_ICONS[w.ic || w.id];
+  return ic ? ic.s : null;
+}
+// 絵のないことば（曜日・場所など）は、日本語の札
+const kana = s => String(s).replace(/\{([^|}]+)\|([^}]+)\}/g, '$2');
+function cardBody(w) {
+  const t = kana(w.ja), fs = t.length <= 3 ? 26 : t.length <= 4 ? 20 : t.length <= 5 ? 16 : t.length <= 6 ? 13.5 : 11.5;
+  return `<rect x="8" y="16" width="84" height="68" rx="14" fill="#FFFFFF" stroke="#E2D8C3" stroke-width="3"/><text x="50" y="${54 + fs / 3}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#647089" font-family="'M PLUS Rounded 1c',sans-serif">${esc(t)}</text>`;
+}
+const listPic = (id, cls = 'wi') => W[id].np ? '' : wordSvg(id, cls);
+function wordSvg(id, cls = 'wi') {
+  const w = W[id], b = iconBody(w);
+  if (!b) return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${cardBody(w)}</svg>`;
+  return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><g stroke="${STROKE}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${b}</g></svg>`;
+}
+
+/* ---------- screens ---------- */
+let curScreen = 'title';
+function show(id) {
+  curScreen = id;
+  $$('.screen').forEach(s => s.classList.toggle('on', s.id === 'scr-' + id));
+  window.scrollTo(0, 0);
+  if (id === 'title') renderTitle();
+  if (id === 'weak') renderWeak();
+  if (id !== 'quiz') { stopTimers(); if (TTS) try { speechSynthesis.cancel(); } catch (e) { } }
+}
+$('#btn-home').onclick = () => { beep('tap'); show('title'); };
+function syncToggles() { $('#tg-furi').setAttribute('aria-pressed', store.d.furi); $('#tg-sound').setAttribute('aria-pressed', store.d.sound); }
+$('#tg-furi').onclick = () => {
+  store.d.furi = !store.d.furi; store.save(); syncToggles(); applyStatic(); renderTitle();
+  if (curScreen === 'quiz' && Q && Q.cur) { renderQuestion(false); if (Q.cur.answered) renderFeedback(); }
+  if (curScreen === 'zukan') renderZukan();
+  if (curScreen === 'weak') renderWeak();
+  if (curScreen === 'result') renderResultList();
+  if (curScreen === 'course') renderCourses();
+};
+$('#tg-sound').onclick = () => { store.d.sound = !store.d.sound; store.save(); syncToggles(); beep('tap'); if (!store.d.sound && TTS) try { speechSynthesis.cancel(); } catch (e) { } };
+syncToggles();
+
+/* title */
+function renderTitle() {
+  const w = weakItems().length, c = $('#weak-cnt'); c.textContent = w; c.classList.toggle('hidden', !w);
+  const gotN = WORDS.filter(x => store.d.got[x.id]).length;
+  $('#stat').innerHTML = R(`{収録|しゅうろく}：ことば ${WORDS.length}　おぼえた ${gotN} / ${WORDS.length}`);
+  $('#hero-sub').innerHTML = R('{小学校|しょうがっこう}でならう{英語|えいご}のことばをおぼえよう');
+}
+(function hero() {
+  const inner = id => wordSvg(id, '').replace(/^<svg[^>]*>|<\/svg>$/g, '');
+  const card = (x, id, word, d) => `<g class="bob ${d}"><ellipse cx="${x}" cy="150" rx="44" ry="9" fill="rgba(36,50,74,.08)"/><rect x="${x - 46}" y="18" width="92" height="124" rx="18" fill="#fff" stroke="#EADFC8" stroke-width="3"/><g transform="translate(${x - 34} 24) scale(.68)">${inner(id)}</g><text x="${x}" y="126" text-anchor="middle" font-size="24" font-weight="700" fill="#24324A" font-family="Andika,sans-serif">${word}</text></g>`;
+  $('#hero-svg').innerHTML = card(62, 'apple', 'apple', '') + card(170, 'dog', 'dog', 'd1') + card(278, 'sun', 'sun', 'd2');
+  $('#ic-play').innerHTML = wordSvg('star', '');
+  $('#ic-zukan').innerHTML = wordSvg('book', '');
+  $('#ic-weak').innerHTML = wordSvg('pencil', '');
+})();
+$('#btn-play').onclick = () => { beep('tap'); show('course'); renderCourses(); };
+$('#btn-zukan').onclick = () => { beep('tap'); show('zukan'); renderZukan(); };
+$('#btn-weak').onclick = () => { beep('tap'); show('weak'); };
+
+/* ---------- courses ---------- */
+const NQ = 10, Q_SEC = 10;
+const MODES = {
+  pe: { t: 'えいごでなんていう？', tag: 'えいごでなんていう？', q: 'この{絵|え}は、{英語|えいご}でなんていう？', d: '{絵|え}を{見|み}て、{英語|えいご}のことばをえらぼう。', stripe: 'linear-gradient(var(--c1),var(--c2))' },
+  le: { t: 'きいてえらぼう', tag: 'きいてえらぼう', q: 'きこえたものは、どれ？', d: '{英語|えいご}をきいて、あう{絵|え}をえらぼう。{音|おと}が{出|で}るよ。', stripe: 'linear-gradient(var(--c3),#7FC6F0)' },
+  em: { t: 'いみはどれ？', tag: 'いみはどれ？', q: 'このことばのいみは？', d: '{英語|えいご}のことばを{見|み}て、{日本語|にほんご}のいみをえらぼう。', stripe: 'linear-gradient(var(--c2),var(--accent))' },
+  sp: { t: 'つづりパズル', tag: 'つづりパズル', q: 'ならべて、ことばをつくろう', d: '{文字|もじ}をならべて、{英語|えいご}のつづりをつくろう。', stripe: 'linear-gradient(var(--accent),var(--c3))' },
+  ab: { t: 'ABCあわせ', tag: 'ABCあわせ', q: '', d: '{大文字|おおもじ}と{小文字|こもじ}をあわせよう。', stripe: 'linear-gradient(var(--c1),var(--c3))' },
+};
+const MKEYS = ['pe', 'le', 'em', 'sp', 'ab'];
+const DIFF_NOTE = {
+  easy: '3{年生|ねんせい}でならうことばから{出|で}るよ。まちがいの{選択肢|せんたくし}は、ちがうなかまのことば。',
+  normal: '3・4{年生|ねんせい}のことばから{出|で}るよ。まちがいの{選択肢|せんたくし}は、おなじなかまのことば。',
+  hard: 'つづりや{音|おと}がにていることば（thirteen と thirty など）がまざるよ。1もん10びょう！',
+};
+function renderCourses() {
+  const D = store.d.diff;
+  $$('#seg-diff button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === D));
+  $('#diff-note').innerHTML = R(DIFF_NOTE[D]);
+  $('#course-grid').innerHTML = MKEYS.map(m => {
+    const M = MODES[m], best = store.d.best[m + '|' + D], n = m === 'ab' ? (D === 'easy' ? 26 : 26 - SAME_SHAPE.length) : pool(m, D).length;
+    const off = m === 'le' && !canSpeak();
+    return `<button class="course" data-m="${m}" style="--stripe:${M.stripe}" ${off ? 'disabled' : ''}>
+      ${best != null ? `<span class="best">ベスト ${best}/10</span>` : ''}
+      <span class="t">${R(M.t)}</span><span class="d">${R(M.d)}<br>${off ? `<b>${R('この{端末|たんまつ}では{英語|えいご}の{読|よ}み{上|あ}げがつかえません')}</b>` : `<b>10もん</b>・${n}${m === 'ab' ? R('{文字|もじ}から') : 'のことばから'}`}</span></button>`;
+  }).join('');
+  $$('#course-grid .course').forEach(b => b.onclick = () => { beep('tap'); startQuiz(b.dataset.m); });
+}
+$$('#seg-diff button').forEach(b => b.onclick = () => { beep('tap'); store.d.diff = b.dataset.d; store.save(); renderCourses(); });
+
+/* ---------- 出題のもと ---------- */
+const SP_ONLY = /^[A-Za-z ]+$/;
+function pool(m, D) {
+  let L = WORDS.filter(w => D === 'easy' ? w.lv === 3 : true);
+  if (m === 'pe' || m === 'le') L = L.filter(hasPic);
+  if (m === 'sp') {
+    L = L.filter(w => SP_ONLY.test(w.en));
+    const lim = D === 'easy' ? 5 : D === 'normal' ? 8 : 99;
+    L = L.filter(w => w.en.replace(/ /g, '').length <= lim);
+  }
+  return L;
+}
+// 出た問題を覚えておき（seen）、しばらく出ていないものから先に出す
+function pickItem(list, avoid) {
+  let c = list.filter(x => !avoid.has(x.k));
+  if (!c.length) c = list;
+  const sn = store.d.seen;
+  c = [...c].sort((a, b) => (sn[a.k] || 0) - (sn[b.k] || 0) || Math.random() - .5);
+  return pick(c.slice(0, Math.max(6, Math.ceil(c.length * .3))));
+}
+
+/* ---------- まちがいの選択肢 ---------- */
+// つづりのにかた（0〜1）。はじめの文字が同じだと少し上げる
+function lev(a, b) {
+  const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[m][n];
+}
+function simOf(a, b) {
+  const x = a.en.toLowerCase(), y = b.en.toLowerCase();
+  if (Math.abs(x.length - y.length) > 2) return 0;
+  const r = 1 - lev(x, y) / Math.max(x.length, y.length);
+  if (r < .6 || (x[0] !== y[0] && x.slice(-2) !== y.slice(-2))) return 0;   // はじめの文字かおわりの2文字が同じで、6わり以上同じつづり
+  return r + (x[0] === y[0] ? .1 : 0);
+}
+// 同じ問題でまちがいの選択肢が毎回同じにならないよう、よく出したものほど出にくくする（optc はその問題で何回出したか）
+function wsample(cands, n, qkey) {
+  const oc = store.d.optc[qkey] || {}, out = [], c = [...cands];
+  while (out.length < n && c.length) {
+    const ws = c.map(w => 1 / (1 + (oc[w.id] || 0) * 1.5)), tot = ws.reduce((a, b) => a + b, 0);
+    let r = Math.random() * tot, i = 0;
+    for (; i < c.length - 1; i++) { r -= ws[i]; if (r <= 0) break; }
+    out.push(c.splice(i, 1)[0]);
+  }
+  return out;
+}
+function okPair(q, w, m, chosen) {
+  if (w.id === q.id || isNx(q, w) || w.en.toLowerCase() === q.en.toLowerCase()) return false;
+  if ((m === 'pe' || m === 'le') && !hasPic(w)) return false;
+  if ((m === 'pe' || m === 'le') && w.c === 'color' && q.c !== 'color') return false;   // オレンジジュースの絵に orange（色）、など
+  if (m === 'em' && plain(w.ja) === plain(q.ja)) return false;
+  return chosen.every(c => !isNx(c, w) && c.en !== w.en && (m !== 'em' || plain(c.ja) !== plain(w.ja)));
+}
+function distractors(q, m, D) {
+  const qkey = m + ':' + q.id, chosen = [];
+  const add = (cands, n) => { for (let i = 0; i < n; i++) { const w = wsample(cands.filter(w => okPair(q, w, m, chosen)), 1, qkey)[0]; if (!w) break; chosen.push(w); } };
+  if (D === 'easy') {
+    if (q.c === 'color') add(WORDS.filter(w => w.c === 'color'), 3);   // 色の絵は、ほかのなかまのことばと並べると答えが2つに見えることがある
+    else add(WORDS.filter(w => w.c !== q.c && w.lv === 3), 3);
+  } else {
+    if (D === 'hard') {
+      // にていることば：数の -teen / -ty は必ず入れる。ほかは、つづりがにていることばの上位から1こ（なかまが同じとはかぎらない）
+      (q.tw || []).forEach(id => { const t = W[id]; if (t && okPair(q, t, m, chosen)) chosen.push(t); });
+      const top = WORDS.filter(w => w.id !== q.id).map(w => [w, simOf(q, w)]).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([w]) => w);
+      if (!chosen.length) add(top, 1);
+    }
+    add(WORDS.filter(w => w.c === q.c), 3 - chosen.length);
+  }
+  if (chosen.length < 3) add(WORDS.filter(w => D === 'easy' || w.c !== q.c), 3 - chosen.length);   // なかまが少ないとき
+  const oc = store.d.optc[qkey] = store.d.optc[qkey] || {};
+  chosen.forEach(w => oc[w.id] = (oc[w.id] || 0) + 1);
+  return chosen;
+}
+function letterOpts(L, D) {
+  const look = (LOOK[L] || '').split('').filter(Boolean);
+  let o = [];
+  if (D === 'easy') o = shuffle(LETTERS.filter(x => x !== L && !look.includes(x))).slice(0, 3);
+  else {
+    o = shuffle(look).slice(0, D === 'hard' ? 3 : 1);
+    o = o.concat(shuffle(LETTERS.filter(x => x !== L && !o.includes(x) && (D === 'hard' || !look.includes(x)))).slice(0, 3 - o.length));
+  }
+  return shuffle([L, ...o]);
+}
+
+/* ---------- quiz flow ---------- */
+let Q = null, tickId = null;
+function stopTimers() { if (tickId) { clearInterval(tickId); tickId = null; } }
+function startQuiz(m, items) {
+  stopTimers();
+  const D = store.d.diff;
+  let list;
+  if (items) list = items;
+  else if (m === 'ab') list = LETTERS.filter(l => D === 'easy' || !SAME_SHAPE.includes(l)).map(l => ({ m, l, k: 'ab:' + l }));
+  else list = pool(m, D).map(w => ({ m, w, k: m + ':' + w.id }));
+  Q = { m, D, list, i: 0, score: 0, wrong: [], used: new Set(), cur: null, weak: !!items };
+  Q.nq = items ? Math.min(NQ, list.length) : NQ;
+  show('quiz');
+  nextQuestion();
+}
+function nextQuestion() {
+  if (Q.i >= Q.nq) return finish();
+  const it = pickItem(Q.list, Q.used);
+  Q.used.add(it.k);
+  store.d.seenTick++; store.d.seen[it.k] = store.d.seenTick;
+  const m = it.m, D = Q.D, cur = { m, k: it.k, answered: false, chosen: null, ok: null };
+  if (m === 'ab') {
+    cur.l = it.l; cur.dir = D === 'hard' && Math.random() < .5 ? 'lu' : 'ul';   // ul：大文字→小文字、lu：小文字→大文字
+    cur.opts = letterOpts(it.l, D);
+  } else {
+    cur.w = it.w;
+    if (m === 'sp') {
+      const letters = it.w.en.replace(/ /g, '').split('');
+      cur.given = D === 'easy' ? 1 : 0;
+      const extra = D === 'hard' ? shuffle(LETTERS.filter(x => !letters.map(c => c.toLowerCase()).includes(x))).slice(0, 3) : [];
+      cur.tiles = shuffle([...letters.slice(cur.given), ...extra]).map((c, i) => ({ c, i, used: false }));
+      cur.fill = [];
+    } else cur.opts = shuffle([it.w, ...distractors(it.w, m, D)]).map(w => w.id);
+  }
+  store.save();
+  Q.cur = cur;
+  $('#q-no').textContent = `${Q.i + 1} / ${Q.nq}`; $('#q-bar').style.width = (Q.i / Q.nq * 100) + '%';
+  $('#q-score').textContent = `⭕ ${Q.score}`;
+  $('#q-fb').classList.add('hidden');
+  renderQuestion(true);
+  if (m === 'le') setTimeout(() => say(cur.w.en, true), 250);
+  // むずかしい：1もんごとの時間（つづりパズルとふくしゅうにはつけない）
+  const timed = Q.D === 'hard' && !Q.weak && m !== 'sp';
+  $('#q-timer').classList.toggle('hidden', !timed);
+  if (timed) {
+    const end = performance.now() + Q_SEC * 1000;
+    stopTimers();
+    tickId = setInterval(() => {
+      const left = Math.max(0, end - performance.now());
+      $('#q-timer-bar').style.width = (left / (Q_SEC * 1000) * 100) + '%';
+      if (left <= 0) { stopTimers(); answer(null); }
+    }, 80);
+  }
+  window.scrollTo({ top: 0 });
+}
+function renderQuestion(anim) {
+  const q = Q.cur, M = MODES[q.m], pop = anim ? ' pop' : '';
+  $('#q-tag').innerHTML = R(M.tag);
+  let main = '', text = R(M.q), ch = '';
+  if (q.m === 'pe') {
+    main = wordSvg(q.w.id, 'qpic' + pop);
+    ch = `<div class="opts">${q.opts.map(id => `<button class="opt en" data-v="${id}">${esc(W[id].en)}</button>`).join('')}</div>`;
+  } else if (q.m === 'le') {
+    main = sayBtn(q.w.en, 'big', 'もういちどきく');
+    ch = `<div class="opts pics">${q.opts.map(id => `<button class="opt" data-v="${id}" aria-label="${esc(plain(W[id].ja))}">${wordSvg(id, '')}</button>`).join('')}</div>`;
+  } else if (q.m === 'em') {
+    main = `<div class="qword en${pop}">${esc(q.w.en)}</div>${sayBtn(q.w.en)}`;
+    ch = `<div class="opts">${q.opts.map(id => `<button class="opt ja" data-v="${id}">${R(W[id].ja)}</button>`).join('')}</div>`;
+  } else if (q.m === 'sp') {
+    main = wordSvg(q.w.id, 'qpic' + pop);
+    text = `${R(q.w.ja)}<br><small style="font-size:.8em">${R(M.q)}</small>`;
+    ch = spellHtml(q);
+  } else if (q.m === 'ab') {
+    const L = q.dir === 'ul' ? q.l.toUpperCase() : q.l;
+    main = `<div class="qbig en${pop}">${L}</div>`;
+    text = R(q.dir === 'ul' ? 'この{大文字|おおもじ}の{小文字|こもじ}はどれ？' : 'この{小文字|こもじ}の{大文字|おおもじ}はどれ？');
+    ch = `<div class="opts letters">${q.opts.map(l => `<button class="opt en" data-v="${l}">${q.dir === 'ul' ? l : l.toUpperCase()}</button>`).join('')}</div>`;
+  }
+  $('#q-main').innerHTML = main; $('#q-text').innerHTML = text; $('#q-choices').innerHTML = ch;
+  if (q.m === 'sp') bindSpell(); else $$('#q-choices .opt').forEach(b => b.onclick = () => { if (!Q.cur.answered) answer(b.dataset.v); });
+  if (q.answered) markAnswer();
+}
+// つづりパズル
+// 1語を1段にする（2語のことばは空白のところで段を変える。長い語は枠を小さくして1段に収める）
+function spellHtml(q) {
+  let li = 0;
+  const words = q.w.en.split(' ').map(word => `<div class="sword" style="--n:${word.length}">${word.split('').map(c => {
+    const idx = li++;
+    if (idx < q.given) return `<span class="slot given">${esc(c)}</span>`;
+    const f = q.fill[idx - q.given];
+    return `<button class="slot ${f ? 'f' : ''}${q.answered ? (q.res && q.res[idx - q.given] ? ' ok' : ' ng') : ''}" data-s="${idx - q.given}">${f ? esc(f.c) : ''}</button>`;
+  }).join('')}</div>`);
+  return `<div class="slots">${words.join('')}</div><div class="tiles">${q.tiles.map(t => `<button class="tile" data-t="${t.i}" ${t.used || q.answered ? 'disabled' : ''}>${esc(t.c)}</button>`).join('')}</div>${q.answered ? '' : `<div class="sprow"><button class="btn ghost" id="sp-back">1つもどす</button><button class="btn ghost" id="sp-skip">わからない</button></div>`}`;
+}
+function bindSpell() {
+  const q = Q.cur, need = q.w.en.replace(/ /g, '').length - q.given;
+  $$('#q-choices .tile').forEach(b => b.onclick = () => {
+    if (q.answered) return;
+    const t = q.tiles.find(x => x.i === +b.dataset.t); if (!t || t.used) return;
+    beep('tap'); t.used = true; q.fill.push(t);
+    if (q.fill.length >= need) answer(q.fill.map(x => x.c).join('')); else renderQuestion(false);
+  });
+  const back = () => { if (q.answered || !q.fill.length) return; beep('tap'); q.fill.pop().used = false; renderQuestion(false); };
+  $$('#q-choices .slot.f').forEach(b => b.onclick = back);
+  if ($('#sp-back')) $('#sp-back').onclick = back;
+  if ($('#sp-skip')) $('#sp-skip').onclick = () => { if (!q.answered) answer(null); };
+}
+function wkey(q) { return q.k; }
+function answer(v) {
+  const q = Q.cur; if (q.answered) return;
+  stopTimers();
+  q.answered = true; q.chosen = v;
+  if (q.m === 'sp') {
+    const want = q.w.en.replace(/ /g, '').slice(q.given);
+    q.ok = v === want;
+    q.res = want.split('').map((c, i) => q.fill[i] && q.fill[i].c === c);
+  } else if (q.m === 'ab') q.ok = v === q.l;
+  else q.ok = v === q.w.id;
+  const k = wkey(q);
+  if (q.ok) {
+    Q.score++; beep('ok'); flash('⭕');
+    if (store.d.weak[k]) { store.d.weak[k]--; if (store.d.weak[k] <= 0) delete store.d.weak[k]; }
+    if (q.w) store.d.got[q.w.id] = 1;
+  } else {
+    beep('ng'); flash('✖');
+    store.d.weak[k] = (store.d.weak[k] || 0) + 1;
+    Q.wrong.push(q);
+  }
+  store.save();
+  $('#q-score').textContent = `⭕ ${Q.score}`;
+  renderQuestion(false);
+  renderFeedback();
+  const sayText = q.m === 'ab' ? q.l.toUpperCase() : q.w.en;
+  if (q.m !== 'le' || !q.ok) setTimeout(() => say(sayText, q.m === 'le'), 350);
+}
+function markAnswer() {
+  const q = Q.cur, right = q.m === 'ab' ? q.l : q.w && q.w.id;
+  $$('#q-choices .opt').forEach(b => { b.disabled = true; b.classList.toggle('ok', b.dataset.v === right); b.classList.toggle('ng', b.dataset.v === q.chosen && !q.ok); b.classList.toggle('dim', b.dataset.v !== right && b.dataset.v !== q.chosen); });
+}
+function flash(t) { const d = document.createElement('div'); d.className = 'flash'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 520); }
+function wordLine(w) {
+  return `<div class="fb-word">${listPic(w.id)}<div><div class="w en">${esc(w.en)}</div><div class="j">${R(w.ja)}</div>${sayBtn(w.en)}</div></div>`;
+}
+function renderFeedback() {
+  const q = Q.cur, fb = $('#q-fb');
+  fb.classList.remove('hidden'); fb.classList.toggle('ng', !q.ok);
+  $('#fb-res').textContent = q.ok ? 'せいかい！' : q.chosen == null ? (q.m === 'sp' ? 'こたえはこれ' : 'じかんぎれ…') : 'ざんねん…';
+  let body = '';
+  if (q.m === 'ab') {
+    const U = q.l.toUpperCase();
+    body = `<div class="fb-word"><div class="w en" style="font-size:44px">${U} ${q.l}</div>${sayBtn(U)}</div>`;
+    if (!q.ok && q.chosen) body += `<div class="fb-exp"><div class="note">えらんだのは <b class="en">${q.chosen.toUpperCase()} ${q.chosen}</b>。</div></div>`;
+  } else {
+    body = wordLine(q.w);
+    const notes = [];
+    if (q.w.x) notes.push(R(q.w.x));
+    if (!q.ok && q.chosen && q.m !== 'sp') { const c = W[q.chosen]; notes.push(`えらんだのは <b class="en">${esc(c.en)}</b>（${R(c.ja)}）。`); }
+    if (!q.ok && q.m === 'sp' && q.fill.length) notes.push(`ならべたのは <b class="en">${esc(q.w.en.slice(0, q.given) + q.fill.map(x => x.c).join(''))}</b>。`);
+    if (notes.length) body += `<div class="fb-exp">${notes.map(n => `<div class="note">${n}</div>`).join('')}</div>`;
+  }
+  $('#fb-body').innerHTML = body;
+  $('#btn-next').textContent = Q.i + 1 >= Q.nq ? 'けっかを見る ▶' : 'つぎへ ▶';
+  setTimeout(() => fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+}
+$('#btn-next').onclick = () => { beep('tap'); Q.i++; nextQuestion(); };
+
+/* ---------- result ---------- */
+function finish() {
+  stopTimers();
+  const s = Q.score, n = Q.nq;
+  show('result');
+  $('#r-stars').textContent = '★'.repeat(s >= n ? 3 : s >= n * .7 ? 2 : s >= n * .4 ? 1 : 0).padEnd(3, '☆');
+  $('#r-score').innerHTML = `${s}<small> / ${n}</small>`;
+  $('#r-msg').textContent = s >= n ? 'パーフェクト！ えいごマスター！' : s >= n * .7 ? 'すごい！ そのちょうし！' : s >= n * .4 ? 'いいね！ もう少し！' : 'ずかんで ふくしゅうしよう！';
+  let bm = '';
+  if (!Q.weak) {
+    const key = Q.m + '|' + Q.D, old = store.d.best[key];
+    if (old == null || s > old) { store.d.best[key] = s; store.save(); if (old != null) bm = 'ベストこうしん！'; }
+  }
+  $('#r-best').textContent = bm;
+  if (s >= n) beep('fan');
+  renderResultList();
+}
+function itemLi(k, extra = '') {
+  const [m, id] = k.split(':');
+  if (m === 'ab') return `<li><span class="nm en">${id.toUpperCase()} ${id}</span><span class="jm">ABCあわせ</span>${extra}<button class="sm" data-say="${id.toUpperCase()}" aria-label="きく">${SPK}</button></li>`;
+  const w = W[id];
+  return `<li>${listPic(id)}<span><span class="nm en">${esc(w.en)}</span><br><span class="jm">${R(w.ja)}・${R(MODES[m].t)}</span></span>${extra}<button class="sm" data-say="${esc(w.en)}" aria-label="きく">${SPK}</button></li>`;
+}
+function renderResultList() {
+  const ws = Q ? Q.wrong : [];
+  $('#r-wrong-h').classList.toggle('hidden', !ws.length);
+  $('#r-wrong').innerHTML = ws.map(q => itemLi(q.k)).join('');
+}
+$('#btn-retry').onclick = () => { beep('tap'); Q.weak ? startWeak() : startQuiz(Q.m); };
+$('#btn-course2').onclick = () => { beep('tap'); show('course'); renderCourses(); };
+$('#btn-title2').onclick = () => { beep('tap'); show('title'); };
+
+/* ---------- weak ---------- */
+function weakItems() {
+  return Object.entries(store.d.weak).map(([k, n]) => ({ k, n })).filter(o => {
+    const [m, id] = o.k.split(':'); return o.n > 0 && MODES[m] && (m === 'ab' ? LETTERS.includes(id) : W[id]);
+  }).sort((a, b) => b.n - a.n);
+}
+function renderWeak() {
+  const it = weakItems();
+  $('#btn-weak-play').disabled = !it.length;
+  $('#weak-list').innerHTML = it.length ? it.map(o => itemLi(o.k, `<span class="times">${o.n}かい</span>`)).join('') : `<li class="empty" style="display:block">${R('まだありません。クイズであそんでみよう！')}</li>`;
+}
+function startWeak() {
+  const it = weakItems(); if (!it.length) return show('weak');
+  const items = it.map(o => { const [m, id] = o.k.split(':'); return m === 'ab' ? { m, l: id, k: o.k } : { m, w: W[id], k: o.k }; });
+  startQuiz(null, items);
+}
+$('#btn-weak-play').onclick = () => { beep('tap'); startWeak(); };
+// けすときは2回おす（1回目でボタンが「ほんとうにけす？」にかわる。確認のダイアログはアプリの中で出せないことがあるため）
+let clearArm = null;
+$('#btn-weak-clear').onclick = () => {
+  const b = $('#btn-weak-clear');
+  if (!clearArm) { beep('tap'); b.textContent = 'ほんとうにけす？'; clearArm = setTimeout(() => { clearArm = null; b.textContent = 'リストをけす'; }, 3000); return; }
+  clearTimeout(clearArm); clearArm = null; b.textContent = 'リストをけす';
+  store.d.weak = {}; store.save(); renderWeak(); renderTitle();
+};
+
+/* ---------- zukan ---------- */
+let zCat = 'color', zSel = null;
+function renderZukan() {
+  const gotN = WORDS.filter(x => store.d.got[x.id]).length;
+  $('#z-prog').innerHTML = `おぼえたことば <b>${gotN}</b> / ${WORDS.length}　<small style="color:var(--sub)">${R('（クイズで{正解|せいかい}すると ★ がつくよ）')}</small>`;
+  $('#z-cats').innerHTML = Object.entries(CATS).map(([k, c]) => `<button class="chip" data-c="${k}" aria-pressed="${k === zCat}">${R(c.n)}</button>`).join('');
+  $$('#z-cats .chip').forEach(b => b.onclick = () => { beep('tap'); zCat = b.dataset.c; zSel = null; renderZukan(); });
+  const L = WORDS.filter(w => w.c === zCat);
+  $('#z-grid').innerHTML = L.map(w => `<button class="wcell ${zSel === w.id ? 'sel' : ''}${w.np ? ' np' : ''}" data-id="${w.id}">${store.d.got[w.id] ? '<span class="gotm">★</span>' : ''}${listPic(w.id, '')}<span class="w">${esc(w.en)}</span><span class="j">${R(w.ja)}</span></button>`).join('');
+  $$('#z-grid .wcell').forEach(b => b.onclick = () => { zSel = b.dataset.id; say(W[zSel].en, true); renderZukan(); $('#z-info').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  const zi = $('#z-info');
+  if (zSel && W[zSel]) {
+    const w = W[zSel];
+    zi.classList.remove('hidden');
+    zi.innerHTML = `${listPic(w.id)}<div><div class="nm en">${esc(w.en)}</div><div class="jm">${R(w.ja)}</div>${w.x ? `<div class="ex">${R(w.x)}</div>` : ''}${sayBtn(w.en)}</div><button class="x" aria-label="とじる">×</button>`;
+    $('.x', zi).onclick = () => { zSel = null; renderZukan(); };
+  } else zi.classList.add('hidden');
+  $('#credit').innerHTML = R('ことばは、{文部科学省|もんぶかがくしょう}の{外国語活動|がいこくごかつどう}の{教材|きょうざい}「Let’s Try! 1・2」の{年間指導計画例|ねんかんしどうけいかくれい}にあることばから{選|えら}びました。{読|よ}み{上|あ}げは、つかっている{端末|たんまつ}の{音声|おんせい}です。{絵|え}はこのゲームのために{描|か}いたものです。');
+}
+
+applyStatic();
+renderTitle();
+</script>
+</body>
+</html>
