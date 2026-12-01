@@ -71,7 +71,7 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
 
 /* course */
 .seg{display:flex;background:#fff;border-radius:14px;padding:4px;gap:4px;box-shadow:0 2px 0 var(--line)}
-.seg button{flex:1;border:0;background:none;border-radius:10px;padding:10px 4px;font-weight:800;font-size:15px;color:var(--sub);cursor:pointer;min-height:44px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:10px 2px;font-weight:800;font-size:clamp(13px,3.8vw,15px);color:var(--sub);cursor:pointer;min-height:44px}
 .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .seg-note{font-size:12.5px;color:var(--sub);margin:8px 2px 0;min-height:1.4em;line-height:1.6}
 .course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
@@ -194,6 +194,23 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
 .wcell.sel{border-color:var(--accent2);background:#FFF1DE}
 .wcell.np{justify-content:center;min-height:110px}
 .wcell.np .w{font-size:16px}
+.qword.l1{font-size:clamp(28px,8.6vw,48px)}.qword.l2{font-size:clamp(22px,6.6vw,42px)}
+.opt.en.l1{font-size:clamp(16px,4.6vw,22px)}.opt.en.l2{font-size:clamp(13px,3.7vw,19px)}
+.fb-word .w.l1{font-size:24px}.fb-word .w.l2{font-size:19px}
+.wcell .w.l1{font-size:13px}.wcell .w.l2{font-size:11px}
+.zinfo .nm.l1{font-size:24px}.zinfo .nm.l2{font-size:19px}
+.slist .nm.l1{font-size:17px}.slist .nm.l2{font-size:14px}
+.fit{word-break:normal;overflow-wrap:normal}
+.wcell .w{display:block;max-width:100%}
+.fb-word>div,.zinfo>div{min-width:0;flex:1}
+.slist .nm{display:inline-block;max-width:100%}
+.wcell.wide{grid-column:span 2}
+.zlegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;font-weight:800;color:var(--sub);margin:-4px 2px 10px}
+.zlegend span{display:inline-flex;align-items:center;gap:5px}
+.zlegend .dl{display:inline-block;width:10px;height:10px;border-radius:50%}
+.wcell .dl{position:absolute;left:6px;top:7px;width:8px;height:8px;border-radius:50%}
+.lv1{background:#7FC241}.lv2{background:#F2B200}.lv3{background:#F08A24}.lv4{background:#E0484B}
+.zinfo .lvl{display:inline-block;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:0 10px;margin-top:4px;line-height:1.8}
 .wcell .gotm{position:absolute;right:6px;top:4px;color:#F5B301;font-size:14px}
 .zinfo{position:relative;margin-top:12px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 6px 18px rgba(36,50,74,.1);border-left:7px solid var(--accent2);display:flex;gap:12px;align-items:flex-start}
 .zinfo svg.wi{width:84px;height:84px;flex:none}
@@ -235,6 +252,7 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
       <button data-d="easy" aria-pressed="false">かんたん</button>
       <button data-d="normal" aria-pressed="true">ふつう</button>
       <button data-d="hard" aria-pressed="false">むずかしい</button>
+      <button data-d="xhard" aria-pressed="false">げきむず</button>
     </div>
     <p class="seg-note" id="diff-note"></p>
     <h2 style="margin-top:22px">あそびかたをえらぼう</h2>
@@ -282,6 +300,7 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
   <section class="screen" id="scr-zukan">
     <h2>ことばずかん</h2>
     <div class="zprog" id="z-prog"></div>
+    <div class="zlegend" id="z-legend"></div>
     <div class="chips" id="z-cats"></div>
     <div class="wgrid" id="z-grid"></div>
     <div class="zinfo hidden" id="z-info"></div>
@@ -316,12 +335,31 @@ const CATS = {
   color: { n: 'いろ' }, num: { n: 'かず' }, shape: { n: 'かたち' }, weather: { n: '{天気|てんき}' },
   fruit: { n: 'くだもの・やさい' }, food: { n: 'たべもの・のみもの' }, animal: { n: 'どうぶつ' }, sport: { n: 'スポーツ' },
   body: { n: 'からだ' }, feel: { n: 'きもち・ようす' }, school: { n: '{学校|がっこう}でつかうもの' }, clothes: { n: 'ふく' },
-  thing: { n: 'みのまわり' }, day: { n: '{曜日|ようび}' }, place: { n: '{学校|がっこう}の{場所|ばしょ}' },
+  thing: { n: 'みのまわり' }, nature: { n: '{自然|しぜん}' }, town: { n: 'まちの{場所|ばしょ}' }, place: { n: '{学校|がっこう}の{場所|ばしょ}' },
+  job: { n: 'しごと' }, family: { n: 'かぞく' }, day: { n: '{曜日|ようび}' }, time: { n: '{月|つき}・{季節|きせつ}・{時|とき}' },
+  subject: { n: '{教科|きょうか}・{学問|がくもん}' }, adj: { n: 'ようすをあらわすことば' }, world: { n: '{社会|しゃかい}・{考|かんが}え' },
 };
+// むずかしさ（ことばごとの d）。d1 かんたん・d2 ふつう・d3 むずかしい・d4 げきむず
+const DKEYS = ['easy', 'normal', 'hard', 'xhard'], DN = { easy: 1, normal: 2, hard: 3, xhard: 4 };
+const DLABEL = { 1: 'かんたん', 2: 'ふつう', 3: 'むずかしい', 4: 'げきむず' };
 // nx：たがいに選択肢に並べないもの（どちらも正解に見えるもの）。片方にだけ書いてあっても両方向に効かせる
 WORDS.forEach(w => (w.nx || []).forEach(o => { const t = W[o]; if (t) { t.nx = t.nx || []; if (!t.nx.includes(w.id)) t.nx.push(w.id); } }));
 const isNx = (a, b) => (a.nx || []).includes(b.id);
 const hasPic = w => !w.np;
+// 長いことばは文字を小さくして、語の途中で折り返さないようにする（いちばん長い1語の文字数で決める）
+const lenCls = en => { const n = Math.max(...en.split(' ').map(x => x.length)); return (n > 13 ? ' l2' : n > 9 ? ' l1' : '') + ' fit'; };
+// それでも語が枠からはみ出すときは、はみ出さなくなるまで文字を小さくする（字の幅はフォントや端末で変わるため、表示してから測る）
+function fitAll() {
+  $$('.fit').forEach(el => {
+    el.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 10 && n++ < 40) { fs -= 1; el.style.fontSize = fs + 'px'; }
+  });
+}
+let fitTimer = null;
+const fitSoon = () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitAll, 30); };
+window.addEventListener('resize', fitSoon);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
 const SAME_SHAPE = 'cosvwxz';   // 大文字と小文字がほぼ同じ形（ふつう・むずかしいでは出さない）
 // 形がにている文字（ABCあわせの「ふつう」「むずかしい」で使う）
@@ -402,7 +440,7 @@ function applyStatic() { $$('[data-r]').forEach(e => { e.innerHTML = R(e.dataset
 /* ---------- illustrations ---------- */
 /*__ICONS__*/
 const STROKE = '#4A3A2E';
-const COLOR_HEX = { red: '#E8483F', blue: '#3E7FDE', green: '#3DAA5C', yellow: '#F7D531', pink: '#F49AC1', black: '#2B2B2B', white: '#FFFFFF', orange_c: '#F39A1E', purple: '#8A55B8', brown: '#8A5A34' };
+const COLOR_HEX = { red: '#E8483F', blue: '#3E7FDE', green: '#3DAA5C', yellow: '#F7D531', pink: '#F49AC1', black: '#2B2B2B', white: '#FFFFFF', orange_c: '#F39A1E', purple: '#8A55B8', brown: '#8A5A34', gray: '#8C96A3' };
 // 形の絵は、色のことば（red・blue…）と取りちがえないよう、色のことばに無い灰色1色にそろえる
 const SHAPE_FILL = '#B4BEC9';
 const SHAPES = {
@@ -413,10 +451,17 @@ const SHAPES = {
   star: `<path d="M50 8 L61 38 L93 38 L67 57 L77 89 L50 70 L23 89 L33 57 L7 38 L39 38Z"/>`,
   heart: `<path d="M50 88 Q10 62 10 36 Q10 14 30 14 Q44 14 50 28 Q56 14 70 14 Q90 14 90 36 Q90 62 50 88Z"/>`,
   diamond: `<path d="M50 6 L80 50 L50 94 L20 50Z"/>`,
+  pentagon: `<path d="M50 8 L92 39 L76 89 H24 L8 39Z"/>`,
+  oval: `<ellipse cx="50" cy="50" rx="44" ry="28"/>`,
+  cube: `<path d="M20 34 L56 34 L56 86 L20 86Z"/><path d="M20 34 L40 16 H76 L56 34Z" fill="#D3DAE2"/><path d="M56 34 L76 16 V68 L56 86Z" fill="#97A3B1"/>`,
+  cone: `<path d="M50 8 L84 80 H16Z"/><ellipse cx="50" cy="80" rx="34" ry="11" fill="#97A3B1"/>`,
+  sphere: `<circle cx="50" cy="50" r="38" fill="url(#sph)"/><defs><radialGradient id="sph" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#EEF1F5"/><stop offset="1" stop-color="#8C98A6"/></radialGradient></defs>`,
+  parallelogram: `<path d="M28 24 H94 L72 76 H6Z"/>`,
+  trapezoid: `<path d="M30 22 H70 L92 78 H8Z"/>`,
 };
 function iconBody(w) {
   if (w.c === 'color') return `<path d="M50 12 Q66 10 76 22 Q90 26 88 44 Q96 60 82 72 Q76 90 56 86 Q40 94 28 82 Q10 80 12 62 Q4 46 18 34 Q24 14 50 12Z" fill="${COLOR_HEX[w.id]}"/>`;
-  if (w.c === 'num') { const n = w.ja, fs = n.length > 1 ? 50 : 62; return `<rect x="8" y="12" width="84" height="76" rx="16" fill="#FFFFFF"/><text x="50" y="${50 + fs * .36}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#2F5F9E" stroke="none" font-family="Andika,'M PLUS Rounded 1c',sans-serif">${n}</text>`; }
+  if (w.c === 'num') { const n = w.ja, fs = [0, 62, 50, 40, 31][n.length] || 26; return `<rect x="8" y="12" width="84" height="76" rx="16" fill="#FFFFFF"/><text x="50" y="${50 + fs * .36}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#2F5F9E" stroke="none" font-family="Andika,'M PLUS Rounded 1c',sans-serif">${n}</text>`; }
   if (w.c === 'shape') return `<g fill="${SHAPE_FILL}">${SHAPES[w.id]}</g>`;
   const ic = EG_ICONS[w.ic || w.id] || TB_ICONS[w.ic || w.id];
   return ic ? ic.s : null;
@@ -477,7 +522,7 @@ $('#btn-zukan').onclick = () => { beep('tap'); show('zukan'); renderZukan(); };
 $('#btn-weak').onclick = () => { beep('tap'); show('weak'); };
 
 /* ---------- courses ---------- */
-const NQ = 10, Q_SEC = 10;
+const NQ = 10;
 const MODES = {
   pe: { t: 'えいごでなんていう？', tag: 'えいごでなんていう？', q: 'これは、{英語|えいご}でなんていう？', d: '{絵|え}を{見|み}て、{英語|えいご}のことばをえらぼう。', stripe: 'linear-gradient(var(--c1),var(--c2))' },
   le: { t: 'きいてえらぼう', tag: 'きいてえらぼう', q: 'きこえたものは、どれ？', d: '{英語|えいご}をきいて、あう{絵|え}をえらぼう。{音|おと}が{出|で}るよ。', stripe: 'linear-gradient(var(--c3),#7FC6F0)' },
@@ -497,20 +542,23 @@ const PE_Q = {
   feel: 'このきもち・ようすは、{英語|えいご}でなんていう？',
 };
 const DIFF_NOTE = {
-  easy: '3{年生|ねんせい}でならうことばから{出|で}るよ。まちがいの{選択肢|せんたくし}は、ちがうなかまのことば。',
-  normal: '3・4{年生|ねんせい}のことばから{出|で}るよ。まちがいの{選択肢|せんたくし}は、おなじなかまのことば。',
-  hard: 'つづりや{音|おと}がにていることば（thirteen と thirty など）がまざるよ。1もん10びょう！',
+  easy: '{小学校|しょうがっこう}でならう、みじかくて{身近|みぢか}なことば（cat・red・four など）。まちがいの{選択肢|せんたくし}は、ちがうなかまのことば。',
+  normal: '{小学校|しょうがっこう}のことばと、{中学|ちゅうがく}で{習|なら}うくらいのことば（{月|つき}・かぞく・しごと など）。まちがいの{選択肢|せんたくし}は、おなじなかまのことば。',
+  hard: '{中学|ちゅうがく}〜おとなでもまようことば（giraffe・microscope・philosophy など）。つづりのにたことばもまざるよ。1もん10びょう！',
+  xhard: 'ネイティブや{英語|えいご}ずきでもむずかしいことば（anthropomorphism など）。1もん15びょう！',
 };
+const TIME_SEC = { hard: 10, xhard: 15 };
 function renderCourses() {
   const D = store.d.diff;
   $$('#seg-diff button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === D));
   $('#diff-note').innerHTML = R(DIFF_NOTE[D]);
   $('#course-grid').innerHTML = MKEYS.map(m => {
     const M = MODES[m], best = store.d.best[m + '|' + D], n = m === 'ab' ? (D === 'easy' ? 26 : 26 - SAME_SHAPE.length) : pool(m, D).length;
-    const off = m === 'le' && !canSpeak();
+    const noAb = m === 'ab' && D === 'xhard';
+    const off = (m === 'le' && !canSpeak()) || noAb;
     return `<button class="course" data-m="${m}" style="--stripe:${M.stripe}" ${off ? 'disabled' : ''}>
       ${best != null ? `<span class="best">ベスト ${best}/10</span>` : ''}
-      <span class="t">${R(M.t)}</span><span class="d">${R(M.d)}<br>${off ? `<b>${R('この{端末|たんまつ}では{英語|えいご}の{読|よ}み{上|あ}げがつかえません')}</b>` : `<b>10もん</b>・${n}${m === 'ab' ? R('{文字|もじ}から') : 'のことばから'}`}</span></button>`;
+      <span class="t">${R(M.t)}</span><span class="d">${R(M.d)}<br>${noAb ? `<b>${R('げきむずにはありません（むずかしいであそんでね）')}</b>` : off ? `<b>${R('この{端末|たんまつ}では{英語|えいご}の{読|よ}み{上|あ}げがつかえません')}</b>` : `<b>10もん</b>・${n}${m === 'ab' ? R('{文字|もじ}から') : 'のことばから'}`}</span></button>`;
   }).join('');
   $$('#course-grid .course').forEach(b => b.onclick = () => { beep('tap'); startQuiz(b.dataset.m); });
 }
@@ -518,14 +566,11 @@ $$('#seg-diff button').forEach(b => b.onclick = () => { beep('tap'); store.d.dif
 
 /* ---------- 出題のもと ---------- */
 const SP_ONLY = /^[A-Za-z ]+$/;
+// 出すことば：そのむずかしさ（d）のことばだけ
 function pool(m, D) {
-  let L = WORDS.filter(w => D === 'easy' ? w.lv === 3 : true);
+  let L = WORDS.filter(w => w.d === DN[D]);
   if (m === 'pe' || m === 'le') L = L.filter(hasPic);
-  if (m === 'sp') {
-    L = L.filter(w => SP_ONLY.test(w.en));
-    const lim = D === 'easy' ? 5 : D === 'normal' ? 8 : 99;
-    L = L.filter(w => w.en.replace(/ /g, '').length <= lim);
-  }
+  if (m === 'sp') L = L.filter(w => SP_ONLY.test(w.en) && w.en.split(' ').every(x => x.length <= 12));   // 1語が12文字より長いと、枠が小さくなりすぎる
   return L;
 }
 // 出た問題を覚えておき（seen）、しばらく出ていないものから先に出す
@@ -573,19 +618,23 @@ function okPair(q, w, m, chosen) {
 function distractors(q, m, D) {
   const qkey = m + ':' + q.id, chosen = [];
   const add = (cands, n) => { for (let i = 0; i < n; i++) { const w = wsample(cands.filter(w => okPair(q, w, m, chosen)), 1, qkey)[0]; if (!w) break; chosen.push(w); } };
+  const dn = DN[D] || q.d, near = w => Math.abs(w.d - dn) <= 1, atLeast = w => w.d >= dn - 1;
   if (D === 'easy') {
-    if (q.c === 'color') add(WORDS.filter(w => w.c === 'color'), 3);   // 色の絵は、ほかのなかまのことばと並べると答えが2つに見えることがある
-    else add(WORDS.filter(w => w.c !== q.c && w.lv === 3), 3);
+    if (q.c === 'color') add(WORDS.filter(w => w.c === 'color' && w.d <= 2), 3);   // 色の絵は、ほかのなかまのことばと並べると答えが2つに見えることがある
+    else add(WORDS.filter(w => w.c !== q.c && w.d === 1), 3);
   } else {
-    if (D === 'hard') {
-      // にていることば：数の -teen / -ty は必ず入れる。ほかは、つづりがにていることばの上位から1こ（なかまが同じとはかぎらない）
+    if (D === 'hard' || D === 'xhard') {
+      // にていることば：数の -teen / -ty は必ず入れる。ほかは、つづりがにていることばの上位から1こ（なかまが同じとはかぎらない。やさしすぎることばは出さない）
       (q.tw || []).forEach(id => { const t = W[id]; if (t && okPair(q, t, m, chosen)) chosen.push(t); });
-      const top = WORDS.filter(w => w.id !== q.id).map(w => [w, simOf(q, w)]).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([w]) => w);
+      const top = WORDS.filter(w => w.id !== q.id && atLeast(w)).map(w => [w, simOf(q, w)]).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([w]) => w);
       if (!chosen.length) add(top, 1);
     }
-    add(WORDS.filter(w => w.c === q.c), 3 - chosen.length);
+    add(WORDS.filter(w => w.c === q.c && near(w)), 3 - chosen.length);   // 同じなかまで、むずかしさが近いもの
+    add(WORDS.filter(w => w.c === q.c && atLeast(w)), 3 - chosen.length);
+    if (D === 'xhard') add(WORDS.filter(w => w.d === 4), 3 - chosen.length);   // げきむずは、なかまが少ないので、ほかのげきむずのことばから
   }
-  if (chosen.length < 3) add(WORDS.filter(w => D === 'easy' || w.c !== q.c), 3 - chosen.length);   // なかまが少ないとき
+  if (chosen.length < 3) add(WORDS.filter(w => (D === 'easy' ? w.d <= 2 : near(w)) && w.c !== q.c), 3 - chosen.length);   // なかまが少ないとき
+  if (chosen.length < 3) add(WORDS, 3 - chosen.length);
   const oc = store.d.optc[qkey] = store.d.optc[qkey] || {};
   chosen.forEach(w => oc[w.id] = (oc[w.id] || 0) + 1);
   return chosen;
@@ -595,8 +644,9 @@ function letterOpts(L, D) {
   let o = [];
   if (D === 'easy') o = shuffle(LETTERS.filter(x => x !== L && !look.includes(x))).slice(0, 3);
   else {
-    o = shuffle(look).slice(0, D === 'hard' ? 3 : 1);
-    o = o.concat(shuffle(LETTERS.filter(x => x !== L && !o.includes(x) && (D === 'hard' || !look.includes(x)))).slice(0, 3 - o.length));
+    const hd = D === 'hard' || D === 'xhard';
+    o = shuffle(look).slice(0, hd ? 3 : 1);
+    o = o.concat(shuffle(LETTERS.filter(x => x !== L && !o.includes(x) && (hd || !look.includes(x)))).slice(0, 3 - o.length));
   }
   return shuffle([L, ...o]);
 }
@@ -630,7 +680,7 @@ function nextQuestion() {
     if (m === 'sp') {
       const letters = it.w.en.replace(/ /g, '').split('');
       cur.given = D === 'easy' ? 1 : 0;
-      const extra = D === 'hard' ? shuffle(LETTERS.filter(x => !letters.map(c => c.toLowerCase()).includes(x))).slice(0, 3) : [];
+      const extra = (D === 'hard' || D === 'xhard') ? shuffle(LETTERS.filter(x => !letters.map(c => c.toLowerCase()).includes(x))).slice(0, 3) : [];
       cur.tiles = shuffle([...letters.slice(cur.given), ...extra]).map((c, i) => ({ c, i, used: false }));
       cur.fill = [];
     } else cur.opts = shuffle([it.w, ...distractors(it.w, m, D)]).map(w => w.id);
@@ -642,15 +692,15 @@ function nextQuestion() {
   $('#q-fb').classList.add('hidden');
   renderQuestion(true);
   if (m === 'le') setTimeout(() => say(cur.w.en, true), 250);
-  // むずかしい：1もんごとの時間（つづりパズルとふくしゅうにはつけない）
-  const timed = Q.D === 'hard' && !Q.weak && m !== 'sp';
+  // むずかしい・げきむず：1もんごとの時間（つづりパズルとふくしゅうにはつけない）
+  const sec = TIME_SEC[Q.D], timed = !!sec && !Q.weak && m !== 'sp';
   $('#q-timer').classList.toggle('hidden', !timed);
   if (timed) {
-    const end = performance.now() + Q_SEC * 1000;
+    const end = performance.now() + sec * 1000;
     stopTimers();
     tickId = setInterval(() => {
       const left = Math.max(0, end - performance.now());
-      $('#q-timer-bar').style.width = (left / (Q_SEC * 1000) * 100) + '%';
+      $('#q-timer-bar').style.width = (left / (sec * 1000) * 100) + '%';
       if (left <= 0) { stopTimers(); answer(null); }
     }, 80);
   }
@@ -663,12 +713,12 @@ function renderQuestion(anim) {
   if (q.m === 'pe') {
     main = wordSvg(q.w.id, 'qpic' + pop);
     text = R(PE_Q[q.w.c] || M.q);
-    ch = `<div class="opts">${q.opts.map(id => `<button class="opt en" data-v="${id}">${esc(W[id].en)}</button>`).join('')}</div>`;
+    ch = `<div class="opts">${q.opts.map(id => `<button class="opt en${lenCls(W[id].en)}" data-v="${id}">${esc(W[id].en)}</button>`).join('')}</div>`;
   } else if (q.m === 'le') {
     main = sayBtn(q.w.en, 'big', 'もういちどきく');
     ch = `<div class="opts pics">${q.opts.map(id => `<button class="opt" data-v="${id}" aria-label="${esc(plain(W[id].ja))}">${wordSvg(id, '')}</button>`).join('')}</div>`;
   } else if (q.m === 'em') {
-    main = `<div class="qword en${pop}">${esc(q.w.en)}</div>${sayBtn(q.w.en)}`;
+    main = `<div class="qword en${lenCls(q.w.en)}${pop}">${esc(q.w.en)}</div>${sayBtn(q.w.en)}`;
     ch = `<div class="opts">${q.opts.map(id => `<button class="opt ja" data-v="${id}">${R(W[id].ja)}</button>`).join('')}</div>`;
   } else if (q.m === 'sp') {
     main = wordSvg(q.w.id, 'qpic' + pop);
@@ -683,6 +733,7 @@ function renderQuestion(anim) {
   $('#q-main').innerHTML = main; $('#q-text').innerHTML = text; $('#q-choices').innerHTML = ch;
   if (q.m === 'sp') bindSpell(); else $$('#q-choices .opt').forEach(b => b.onclick = () => { if (!Q.cur.answered) answer(b.dataset.v); });
   if (q.answered) markAnswer();
+  fitAll();
 }
 // つづりパズル
 // 1語を1段にする（2語のことばは空白のところで段を変える。長い語は枠を小さくして1段に収める）
@@ -743,7 +794,7 @@ function markAnswer() {
 }
 function flash(t) { const d = document.createElement('div'); d.className = 'flash'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 520); }
 function wordLine(w) {
-  return `<div class="fb-word">${listPic(w.id)}<div><div class="w en">${esc(w.en)}</div><div class="j">${R(w.ja)}</div>${sayBtn(w.en)}</div></div>`;
+  return `<div class="fb-word">${listPic(w.id)}<div><div class="w en${lenCls(w.en)}">${esc(w.en)}</div><div class="j">${R(w.ja)}</div>${sayBtn(w.en)}</div></div>`;
 }
 function renderFeedback() {
   const q = Q.cur, fb = $('#q-fb');
@@ -764,6 +815,7 @@ function renderFeedback() {
   }
   $('#fb-body').innerHTML = body;
   $('#btn-next').textContent = Q.i + 1 >= Q.nq ? 'けっかを見る ▶' : 'つぎへ ▶';
+  fitAll();
   setTimeout(() => fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
 }
 $('#btn-next').onclick = () => { beep('tap'); Q.i++; nextQuestion(); };
@@ -789,12 +841,13 @@ function itemLi(k, extra = '') {
   const [m, id] = k.split(':');
   if (m === 'ab') return `<li><span class="nm en">${id.toUpperCase()} ${id}</span><span class="jm">ABCあわせ</span>${extra}<button class="sm" data-say="${id.toUpperCase()}" aria-label="きく">${SPK}</button></li>`;
   const w = W[id];
-  return `<li>${listPic(id)}<span><span class="nm en">${esc(w.en)}</span><br><span class="jm">${R(w.ja)}・${R(MODES[m].t)}</span></span>${extra}<button class="sm" data-say="${esc(w.en)}" aria-label="きく">${SPK}</button></li>`;
+  return `<li>${listPic(id)}<span><span class="nm en${lenCls(w.en)}">${esc(w.en)}</span><br><span class="jm">${R(w.ja)}・${R(MODES[m].t)}</span></span>${extra}<button class="sm" data-say="${esc(w.en)}" aria-label="きく">${SPK}</button></li>`;
 }
 function renderResultList() {
   const ws = Q ? Q.wrong : [];
   $('#r-wrong-h').classList.toggle('hidden', !ws.length);
   $('#r-wrong').innerHTML = ws.map(q => itemLi(q.k)).join('');
+  fitAll();
 }
 $('#btn-retry').onclick = () => { beep('tap'); Q.weak ? startWeak() : startQuiz(Q.m); };
 $('#btn-course2').onclick = () => { beep('tap'); show('course'); renderCourses(); };
@@ -810,6 +863,7 @@ function renderWeak() {
   const it = weakItems();
   $('#btn-weak-play').disabled = !it.length;
   $('#weak-list').innerHTML = it.length ? it.map(o => itemLi(o.k, `<span class="times">${o.n}かい</span>`)).join('') : `<li class="empty" style="display:block">${R('まだありません。クイズであそんでみよう！')}</li>`;
+  fitAll();
 }
 function startWeak() {
   const it = weakItems(); if (!it.length) return show('weak');
@@ -831,19 +885,21 @@ let zCat = 'color', zSel = null;
 function renderZukan() {
   const gotN = WORDS.filter(x => store.d.got[x.id]).length;
   $('#z-prog').innerHTML = `おぼえたことば <b>${gotN}</b> / ${WORDS.length}　<small style="color:var(--sub)">${R('（クイズで{正解|せいかい}すると ★ がつくよ）')}</small>`;
+  $('#z-legend').innerHTML = [1, 2, 3, 4].map(d => `<span><i class="dl lv${d}"></i>${DLABEL[d]}</span>`).join('');
   $('#z-cats').innerHTML = Object.entries(CATS).map(([k, c]) => `<button class="chip" data-c="${k}" aria-pressed="${k === zCat}">${R(c.n)}</button>`).join('');
   $$('#z-cats .chip').forEach(b => b.onclick = () => { beep('tap'); zCat = b.dataset.c; zSel = null; renderZukan(); });
-  const L = WORDS.filter(w => w.c === zCat);
-  $('#z-grid').innerHTML = L.map(w => `<button class="wcell ${zSel === w.id ? 'sel' : ''}${w.np ? ' np' : ''}" data-id="${w.id}">${store.d.got[w.id] ? '<span class="gotm">★</span>' : ''}${listPic(w.id, '')}<span class="w">${esc(w.en)}</span><span class="j">${R(w.ja)}</span></button>`).join('');
+  const L = WORDS.filter(w => w.c === zCat).sort((a, b) => a.d - b.d);
+  $('#z-grid').innerHTML = L.map(w => `<button class="wcell ${zSel === w.id ? 'sel' : ''}${w.np ? ' np' : ''}${Math.max(...w.en.split(' ').map(x => x.length)) > 12 ? ' wide' : ''}" data-id="${w.id}">${store.d.got[w.id] ? '<span class="gotm">★</span>' : ''}${listPic(w.id, '')}<span class="w${lenCls(w.en)}">${esc(w.en)}</span><span class="j">${R(w.ja)}</span><i class="dl lv${w.d}" title="${DLABEL[w.d]}"></i></button>`).join('');
   $$('#z-grid .wcell').forEach(b => b.onclick = () => { zSel = b.dataset.id; say(W[zSel].en, true); renderZukan(); $('#z-info').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
   const zi = $('#z-info');
   if (zSel && W[zSel]) {
     const w = W[zSel];
     zi.classList.remove('hidden');
-    zi.innerHTML = `${listPic(w.id)}<div><div class="nm en">${esc(w.en)}</div><div class="jm">${R(w.ja)}</div>${w.x ? `<div class="ex">${R(w.x)}</div>` : ''}${sayBtn(w.en)}</div><button class="x" aria-label="とじる">×</button>`;
+    zi.innerHTML = `${listPic(w.id)}<div><div class="nm en${lenCls(w.en)}">${esc(w.en)}</div><div class="jm">${R(w.ja)}</div><div class="lvl lv${w.d}">${DLABEL[w.d]}</div>${w.x ? `<div class="ex">${R(w.x)}</div>` : ''}${sayBtn(w.en)}</div><button class="x" aria-label="とじる">×</button>`;
     $('.x', zi).onclick = () => { zSel = null; renderZukan(); };
   } else zi.classList.add('hidden');
-  $('#credit').innerHTML = R('ことばは、{文部科学省|もんぶかがくしょう}の{外国語活動|がいこくごかつどう}の{教材|きょうざい}「Let’s Try! 1・2」の{年間指導計画例|ねんかんしどうけいかくれい}にあることばから{選|えら}びました。{読|よ}み{上|あ}げは、つかっている{端末|たんまつ}の{音声|おんせい}です。{絵|え}はこのゲームのために{描|か}いたものです。');
+  fitAll();
+  $('#credit').innerHTML = R('{小学校|しょうがっこう}のことばは、{文部科学省|もんぶかがくしょう}の{外国語活動|がいこくごかつどう}の{教材|きょうざい}「Let’s Try! 1・2」の{年間指導計画例|ねんかんしどうけいかくれい}から{選|えら}びました。ほかのことばのむずかしさは、CEFR-J Wordlist（{東京外国語大学|とうきょうがいこくごだいがく} {投野|とうの}{研究室|けんきゅうしつ}）の{段階|だんかい}をめやすにしています。{読|よ}み{上|あ}げは、つかっている{端末|たんまつ}の{音声|おんせい}です。{絵|え}はこのゲームのために{描|か}いたものです。');
 }
 
 applyStatic();
