@@ -479,13 +479,23 @@ $('#btn-weak').onclick = () => { beep('tap'); show('weak'); };
 /* ---------- courses ---------- */
 const NQ = 10, Q_SEC = 10;
 const MODES = {
-  pe: { t: 'えいごでなんていう？', tag: 'えいごでなんていう？', q: 'この{絵|え}は、{英語|えいご}でなんていう？', d: '{絵|え}を{見|み}て、{英語|えいご}のことばをえらぼう。', stripe: 'linear-gradient(var(--c1),var(--c2))' },
+  pe: { t: 'えいごでなんていう？', tag: 'えいごでなんていう？', q: 'これは、{英語|えいご}でなんていう？', d: '{絵|え}を{見|み}て、{英語|えいご}のことばをえらぼう。', stripe: 'linear-gradient(var(--c1),var(--c2))' },
   le: { t: 'きいてえらぼう', tag: 'きいてえらぼう', q: 'きこえたものは、どれ？', d: '{英語|えいご}をきいて、あう{絵|え}をえらぼう。{音|おと}が{出|で}るよ。', stripe: 'linear-gradient(var(--c3),#7FC6F0)' },
   em: { t: 'いみはどれ？', tag: 'いみはどれ？', q: 'このことばのいみは？', d: '{英語|えいご}のことばを{見|み}て、{日本語|にほんご}のいみをえらぼう。', stripe: 'linear-gradient(var(--c2),var(--accent))' },
   sp: { t: 'つづりパズル', tag: 'つづりパズル', q: 'ならべて、ことばをつくろう', d: '{文字|もじ}をならべて、{英語|えいご}のつづりをつくろう。', stripe: 'linear-gradient(var(--accent),var(--c3))' },
   ab: { t: 'ABCあわせ', tag: 'ABCあわせ', q: '', d: '{大文字|おおもじ}と{小文字|こもじ}をあわせよう。', stripe: 'linear-gradient(var(--c1),var(--c3))' },
 };
 const MKEYS = ['pe', 'le', 'em', 'sp', 'ab'];
+// えいごでなんていう？の問題文。絵そのものではなく、絵があらわすもの（色・数・形 など）をたずねる。ないなかまは MODES.pe.q（「これは、…」）
+const PE_Q = {
+  color: 'この{色|いろ}は、{英語|えいご}でなんていう？',
+  num: 'この{数|かず}は、{英語|えいご}でなんていう？',
+  shape: 'この{形|かたち}は、{英語|えいご}でなんていう？',
+  weather: 'この{天気|てんき}は、{英語|えいご}でなんていう？',
+  sport: 'このスポーツは、{英語|えいご}でなんていう？',
+  body: '{赤|あか}い{丸|まる}のところは、{英語|えいご}でなんていう？',
+  feel: 'このきもち・ようすは、{英語|えいご}でなんていう？',
+};
 const DIFF_NOTE = {
   easy: '3{年生|ねんせい}でならうことばから{出|で}るよ。まちがいの{選択肢|せんたくし}は、ちがうなかまのことば。',
   normal: '3・4{年生|ねんせい}のことばから{出|で}るよ。まちがいの{選択肢|せんたくし}は、おなじなかまのことば。',
@@ -652,6 +662,7 @@ function renderQuestion(anim) {
   let main = '', text = R(M.q), ch = '';
   if (q.m === 'pe') {
     main = wordSvg(q.w.id, 'qpic' + pop);
+    text = R(PE_Q[q.w.c] || M.q);
     ch = `<div class="opts">${q.opts.map(id => `<button class="opt en" data-v="${id}">${esc(W[id].en)}</button>`).join('')}</div>`;
   } else if (q.m === 'le') {
     main = sayBtn(q.w.en, 'big', 'もういちどきく');
