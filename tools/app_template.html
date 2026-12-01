@@ -571,6 +571,7 @@ function pool(m, D) {
   let L = WORDS.filter(w => w.d === DN[D]);
   if (m === 'pe' || m === 'le') L = L.filter(hasPic);
   if (m === 'sp') L = L.filter(w => SP_ONLY.test(w.en) && w.en.split(' ').every(x => x.length <= 12));   // 1語が12文字より長いと、枠が小さくなりすぎる
+  if (m === 'em' && DN[D] >= 3) L = L.filter(w => !w.kt);   // 意味がカタカナでそのまま通じることば（penguin＝ペンギン など）は、むずかしい・げきむずの「いみはどれ？」に出さない
   return L;
 }
 // 出た問題を覚えておき（seen）、しばらく出ていないものから先に出す
@@ -629,6 +630,8 @@ function distractors(q, m, D) {
       const top = WORDS.filter(w => w.id !== q.id && atLeast(w)).map(w => [w, simOf(q, w)]).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([w]) => w);
       if (!chosen.length) add(top, 1);
     }
+    if (D === 'xhard') add(WORDS.filter(w => w.c === q.c && w.d === 4), 3 - chosen.length);   // げきむずは、まずげきむずのことばどうしで
+    if (D === 'xhard' && (m === 'pe' || m === 'le')) add(WORDS.filter(w => w.d === 4), 3 - chosen.length);   // 絵の問題は、なかまがちがっても長いことばどうしにする
     add(WORDS.filter(w => w.c === q.c && near(w)), 3 - chosen.length);   // 同じなかまで、むずかしさが近いもの
     add(WORDS.filter(w => w.c === q.c && atLeast(w)), 3 - chosen.length);
     if (D === 'xhard') add(WORDS.filter(w => w.d === 4), 3 - chosen.length);   // げきむずは、なかまが少ないので、ほかのげきむずのことばから
@@ -814,7 +817,7 @@ function renderFeedback() {
     if (notes.length) body += `<div class="fb-exp">${notes.map(n => `<div class="note">${n}</div>`).join('')}</div>`;
   }
   $('#fb-body').innerHTML = body;
-  $('#btn-next').textContent = Q.i + 1 >= Q.nq ? 'けっかを見る ▶' : 'つぎへ ▶';
+  $('#btn-next').textContent = Q.i + 1 >= Q.nq ? 'けっかをみる ▶' : 'つぎへ ▶';
   fitAll();
   setTimeout(() => fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
 }
@@ -827,7 +830,7 @@ function finish() {
   show('result');
   $('#r-stars').textContent = '★'.repeat(s >= n ? 3 : s >= n * .7 ? 2 : s >= n * .4 ? 1 : 0).padEnd(3, '☆');
   $('#r-score').innerHTML = `${s}<small> / ${n}</small>`;
-  $('#r-msg').textContent = s >= n ? 'パーフェクト！ えいごマスター！' : s >= n * .7 ? 'すごい！ そのちょうし！' : s >= n * .4 ? 'いいね！ もう少し！' : 'ずかんで ふくしゅうしよう！';
+  $('#r-msg').textContent = s >= n ? 'パーフェクト！ えいごマスター！' : s >= n * .7 ? 'すごい！ そのちょうし！' : s >= n * .4 ? 'いいね！ もうすこし！' : 'ずかんで ふくしゅうしよう！';
   let bm = '';
   if (!Q.weak) {
     const key = Q.m + '|' + Q.D, old = store.d.best[key];

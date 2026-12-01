@@ -80,7 +80,8 @@ def check(words, icon_keys):
         L = [w for w in words if w.get('d') == dn]
         pic = [w for w in L if not w.get('np')]
         sp = [w for w in L if all(len(x) <= 12 for x in w['en'].split(' '))]
-        for label, n in (('絵のあることば', len(pic)), ('ことば', len(L)), ('つづりパズルのことば', len(sp))):
+        em = [w for w in L if not (dn >= 3 and w.get('kt'))]
+        for label, n in (('絵のあることば', len(pic)), ('いみはどれ？のことば', len(em)), ('つづりパズルのことば', len(sp))):
             if n < 10:
                 errs.append(f'{name}の{label}が {n} こしかない（10こ以上いる）')
     return errs

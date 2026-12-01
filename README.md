@@ -25,6 +25,7 @@
 - ことば 464（かんたん 63・ふつう 260・むずかしい 104・げきむず 37）
   - なかま: いろ・かず・かたち・天気・くだもの/やさい・たべもの/のみもの・どうぶつ・スポーツ・からだ・きもち/ようす・学校でつかうもの・ふく・みのまわり・自然・まちの場所・学校の場所・しごと・かぞく・曜日・月/季節/時・教科/学問・ようすをあらわすことば・社会/考え
   - 絵のないことば（曜日・月・学校の場所・しごと・かぞく など）は、「いみはどれ？」と「つづりパズル」だけで出す
+  - 意味がカタカナでそのまま通じることば（penguin＝ペンギン、helicopter＝ヘリコプター など24語。`words.json` の `kt`）は、むずかしい・げきむずの「いみはどれ？」には出さない（英語の音を読めば答えになってしまうため）
 - アルファベット 26文字（ABCあわせ。ふつう・むずかしいは、大文字と小文字が同じ形の c・o・s・v・w・x・z の7文字を除く19文字）
 
 ## 作り
@@ -54,7 +55,7 @@
   - 文部科学省「第3学年 外国語活動 年間指導計画例」 https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/05/02/1395221_003.pdf
   - 文部科学省「第4学年 外国語活動 年間指導計画例」 https://www.mext.go.jp/component/b_menu/shingi/toushin/__icsFiles/afieldfile/2018/05/02/1395221_004.pdf
 - むずかしさの段階は、CEFR-J Wordlist を使った
-  - The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from http://www.cefr-j.org/download.html （Open Language Profiles の写し https://github.com/openlanguageprofiles/olp-en-cefrj から取得）。著作権は東京外国語大学 投野研究室。出典を書けば、研究・商用で無料で使える
+  - The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from http://www.cefr-j.org/download.html （Open Language Profiles の写し https://github.com/openlanguageprofiles/olp-en-cefrj から 2026-12-01 に取得）。著作権は東京外国語大学 投野研究室。出典を書けば、研究・商用で無料で使える
   - このリポジトリには CEFR-J Wordlist そのものは入れていない。ことばごとの段階（A1〜B2）だけを `words.json` の `cj` に書いている
 - 意味と解説は、このゲームのために書いた
 - 入れていないもの
