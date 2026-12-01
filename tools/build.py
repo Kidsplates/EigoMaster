@@ -66,8 +66,11 @@ def check(words, icon_keys):
                     errs.append(f'{i}: {k} の {o} がない')
         if not re.fullmatch(r"[A-Za-z ]+", w.get('en', '')):
             errs.append(f'{i}: 英語に使えない文字がある')
-        if re.search(r'\{[^|}]*\}|\{[^}]*$', w.get('ja', '') + w.get('x', '')):
+        txt = w.get('ja', '') + '\n' + w.get('x', '') + '\n' + w.get('t', '')
+        if re.search(r'\{[^|}]*\}|\{[^}\n]*$', txt, re.M):
             errs.append(f'{i}: ふりがなの書き方 {{漢字|よみ}} がこわれている')
+        if re.search(r'[一-龥々]', re.sub(r'\{[^|}]*\|[^}]*\}', '', txt)):
+            errs.append(f'{i}: ふりがなの無い漢字がある')
         if not w.get('np') and w.get('c') not in GENERATED and w.get('ic', i) not in icon_keys:
             errs.append(f'{i}: 絵（{w.get("ic", i)}）がない')
     # 選択肢を3つ作れるか（同じなかまで、並べてよいものが3つ以上）

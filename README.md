@@ -18,6 +18,7 @@
   - むずかしい: 中学〜おとなでも迷うことば（giraffe・microscope・philosophy など）。つづりの似たことばもまぜる。1問10秒（つづりパズルを除く）
   - げきむず: ネイティブや英語好きでも難しいことば（anthropomorphism・onomatopoeia など）。1問15秒（つづりパズルを除く）
 - まちがいの選択肢は、同じ問題でも毎回入れかわる。むずかしさが近いことばから選ぶ
+- 答えたあとに、語源や小ネタの「まめちしき」が出ることばがある（submarine は sub（下）＋ marine（海の）、など。159語）
 - にがてリスト、ことばずかん（なかまごとの一覧。むずかしさの色の印つき。タップすると読み上げる）がある
 
 ## 収録
@@ -32,10 +33,10 @@
 
 - HTML 1枚・素の JavaScript。外から読むのは Google Fonts（M PLUS Rounded 1c、英語の文字には Andika）だけ
 - `index.html` は `tools/build.py` が `tools/app_template.html` にデータと絵を埋め込んで書き出す。`index.html` は直接編集しない
-  - `tools/words.json` ことば（英語・意味・なかま・学年・むずかしさ・CEFR-J の段階・解説・選択肢に並べない相手）
+  - `tools/words.json` ことば（英語・意味・なかま・学年・むずかしさ・CEFR-J の段階・解説・まめちしき・選択肢に並べない相手）
   - `tools/icons.js`・`tools/icons2.js` 絵
   - `tools/icons_tabemono.js` たべものマスター（[Kidsplates/TabemonoMaster](https://github.com/Kidsplates/TabemonoMaster)）の絵から写したもの
-- データを直したら、リポジトリ直下で `python tools/build.py` を実行する。データを確かめて（id や英語の重なり、むずかしさが下の決まりどおりか、参照していることばがあるか、絵があるか、同じなかまで選択肢が3つ作れるか、むずかしさごとに10問出せるか など）、おかしいところがあれば書き出さずに止まる
+- データを直したら、リポジトリ直下で `python tools/build.py` を実行する。データを確かめて（id や英語の重なり、ふりがなの無い漢字、むずかしさが下の決まりどおりか、参照していることばがあるか、絵があるか、同じなかまで選択肢が3つ作れるか、むずかしさごとに10問出せるか など）、おかしいところがあれば書き出さずに止まる
 - 英語の音は、ブラウザの音声合成（端末の声）で読み上げる。録音は使っていない。英語の声がない端末では「きいてえらぼう」を選べない
 - カタカナの読みがなは付けていない（英語の音とずれるため）
 - 絵はすべてこのシリーズのために描いた SVG。写真・既存のキャラクター・ほかのサイトのイラストは使っていない
@@ -57,7 +58,7 @@
 - むずかしさの段階は、CEFR-J Wordlist を使った
   - The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from http://www.cefr-j.org/download.html （Open Language Profiles の写し https://github.com/openlanguageprofiles/olp-en-cefrj から 2026-12-01 に取得）。著作権は東京外国語大学 投野研究室。出典を書けば、研究・商用で無料で使える
   - このリポジトリには CEFR-J Wordlist そのものは入れていない。ことばごとの段階（A1〜B2）だけを `words.json` の `cj` に書いている
-- 意味と解説は、このゲームのために書いた
+- 意味・解説・まめちしきは、このゲームのために書いた。語源は、よく知られた説だけを書き、はっきりしないものは「〜といわれている」と書いた
 - 入れていないもの
   - 5・6年の教科書のことば（教科書が出版社ごとにちがうため）
   - 形の cross（×と＋のどちらの絵にするか決めきれないため）

@@ -150,6 +150,8 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
 .fb-word .j rt{font-size:.55em}
 .fb-exp{margin-top:8px;line-height:1.9;font-size:15.5px}
 .fb-exp rt{font-size:.55em}
+.tipl{display:inline-block;background:var(--accent2);color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:0 7px;margin-right:6px;line-height:1.7;vertical-align:1px}
+.zinfo .ex.tip{background:#FFF7E8;border-radius:10px;padding:6px 10px;margin-top:6px}
 .fb-exp .note{margin-top:6px;background:#FFF7E8;border-radius:12px;padding:8px 12px}
 .feedback .btn{margin-top:14px}
 .flash{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);font-size:84px;pointer-events:none;z-index:60;animation:flash .5s ease-out forwards}
@@ -812,6 +814,7 @@ function renderFeedback() {
     body = wordLine(q.w);
     const notes = [];
     if (q.w.x) notes.push(R(q.w.x));
+    if (q.w.t) notes.push(`<span class="tipl">まめちしき</span>${R(q.w.t)}`);   // 語源や小ネタ
     if (!q.ok && q.chosen && q.m !== 'sp') { const c = W[q.chosen]; notes.push(`えらんだのは <b class="en">${esc(c.en)}</b>（${R(c.ja)}）。`); }
     if (!q.ok && q.m === 'sp' && q.fill.length) notes.push(`ならべたのは <b class="en">${esc(q.w.en.slice(0, q.given) + q.fill.map(x => x.c).join(''))}</b>。`);
     if (notes.length) body += `<div class="fb-exp">${notes.map(n => `<div class="note">${n}</div>`).join('')}</div>`;
@@ -898,7 +901,7 @@ function renderZukan() {
   if (zSel && W[zSel]) {
     const w = W[zSel];
     zi.classList.remove('hidden');
-    zi.innerHTML = `${listPic(w.id)}<div><div class="nm en${lenCls(w.en)}">${esc(w.en)}</div><div class="jm">${R(w.ja)}</div><div class="lvl lv${w.d}">${DLABEL[w.d]}</div>${w.x ? `<div class="ex">${R(w.x)}</div>` : ''}${sayBtn(w.en)}</div><button class="x" aria-label="とじる">×</button>`;
+    zi.innerHTML = `${listPic(w.id)}<div><div class="nm en${lenCls(w.en)}">${esc(w.en)}</div><div class="jm">${R(w.ja)}</div><div class="lvl lv${w.d}">${DLABEL[w.d]}</div>${w.x ? `<div class="ex">${R(w.x)}</div>` : ''}${w.t ? `<div class="ex tip"><span class="tipl">まめちしき</span>${R(w.t)}</div>` : ''}${sayBtn(w.en)}</div><button class="x" aria-label="とじる">×</button>`;
     $('.x', zi).onclick = () => { zSel = null; renderZukan(); };
   } else zi.classList.add('hidden');
   fitAll();
