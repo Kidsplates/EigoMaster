@@ -788,6 +788,19 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
 {"id":"flamingo","en":"flamingo","ja":"フラミンゴ","c":"animal","d":4,"cj":"-","kt":1,"t":"flame（ほのお）と{同|おな}じなかまのことばで、ほのおのような{色|いろ}から{名|な}づけられたといわれているよ。"}
 ]}</script>
 <script>
+// プログラムが途中で止まったときに、画面に知らせる（ボタンが反応しない原因を、遊んだ人から教えてもらえるように）
+window.addEventListener('error', function (e) {
+  try {
+    if (document.getElementById('err-box')) return;
+    var d = document.createElement('div');
+    d.id = 'err-box';
+    d.setAttribute('style', 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff;border:3px solid #E0484B;border-radius:12px;padding:10px 12px;font:13px/1.6 sans-serif;color:#24324A;box-shadow:0 6px 18px rgba(0,0,0,.2)');
+    d.textContent = 'このブラウザでは、うまく動かないところがあります。 / This browser could not run part of the game. (' + (e.message || 'error') + ' / ' + navigator.userAgent + ')';
+    document.body.appendChild(d);
+  } catch (x) { }
+});
+</script>
+<script>
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -796,7 +809,8 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ---------- data ---------- */
 const WORDS = JSON.parse($('#word-data').textContent).words;
-const W = Object.fromEntries(WORDS.map(w => [w.id, w]));
+const W = {};   // Object.fromEntries は iOS 12.1 までの Safari などで使えないので、ふつうのくり返しで作る
+WORDS.forEach(w => { W[w.id] = w; });
 // カテゴリ（ずかんの並びもこの順）
 const CATS = {
   color: { n: 'いろ' }, num: { n: 'かず' }, shape: { n: 'かたち' }, weather: { n: '{天気|てんき}' },
@@ -816,7 +830,9 @@ const hasPic = w => !w.np;
 // 長いことばは文字を小さくして、語の途中で折り返さないようにする（いちばん長い1語の文字数で決める）
 const lenCls = en => { const n = Math.max(...en.split(' ').map(x => x.length)); return (n > 13 ? ' l2' : n > 9 ? ' l1' : '') + ' fit'; };
 // それでも語が枠からはみ出すときは、はみ出さなくなるまで文字を小さくする（字の幅はフォントや端末で変わるため、表示してから測る）
+function noTranslate() { $$('.en, .wcell .w, .tile, .slot, .qbig, #hero-svg').forEach(e => { e.setAttribute('translate', 'no'); e.classList.add('notranslate'); }); }
 function fitAll() {
+  noTranslate();
   $$('.fit').forEach(el => {
     el.style.fontSize = '';
     let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
@@ -852,7 +868,14 @@ function audioCtx() {
   if (actx.state !== 'running') { try { actx.resume(); } catch (e) { } }
   return actx;
 }
-['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (store.d.sound) audioCtx(); }, { capture: true, passive: true }));
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (store.d.sound) audioCtx(); unlockSpeech(); }, { capture: true, passive: true }));
+// iPhone の Safari は、さいしょの読み上げをタップの中で始めないと鳴らさないことがある。さいしょのタップで、音のない読み上げをして使えるようにしておく
+let speechUnlocked = false;
+function unlockSpeech() {
+  if (speechUnlocked || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
+  speechUnlocked = true;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { }
+}
 function playNotes(kind) {
   const t = actx.currentTime + .01;
   const notes = kind === 'ok' ? [[784, 0], [1047, .1]] : kind === 'ng' ? [[262, 0], [196, .13]] : kind === 'fan' ? [[523, 0], [659, .12], [784, .24], [1047, .36]] : [[880, 0]];
@@ -1465,7 +1488,7 @@ function nextQuestion() {
   $('#q-score').textContent = `⭕ ${Q.score}`;
   $('#q-fb').classList.add('hidden');
   renderQuestion(true);
-  if (m === 'le') setTimeout(() => say(cur.w.en, true), 250);
+  if (m === 'le') say(cur.w.en, true);   // タップの流れの中ですぐ読む（間をあけると iPhone の Safari で鳴らないことがある）
   // むずかしい・げきむず：1もんごとの時間（つづりパズルとふくしゅうにはつけない）
   const sec = TIME_SEC[Q.D], timed = !!sec && !Q.weak && m !== 'sp';
   $('#q-timer').classList.toggle('hidden', !timed);
@@ -1679,6 +1702,7 @@ function renderZukan() {
 
 applyStatic();
 renderTitle();
+noTranslate();
 </script>
 </body>
 </html>
