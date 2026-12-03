@@ -60,7 +60,7 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
 .hero{background:#fff;border-radius:24px;padding:18px 18px 22px;box-shadow:0 10px 30px rgba(36,50,74,.08);text-align:center;position:relative;overflow:hidden}
 .hero svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
 .hero .sub{margin:6px 0 0;color:var(--sub);font-weight:700;font-size:14px}
-.hero h1{margin:4px 0 0;font-size:clamp(30px,8vw,44px);font-weight:800;letter-spacing:.02em;line-height:1.15}
+.hero h1{margin:4px 0 0;font-size:30px;font-size:clamp(30px,8vw,44px);font-weight:800;letter-spacing:.02em;line-height:1.15}
 .hero h1 small{display:inline-block;margin-left:8px;font-size:.42em;background:var(--accent2);color:#fff;border-radius:8px;padding:3px 8px;vertical-align:middle}
 .hero .bob{animation:bob 2.4s ease-in-out infinite}
 .hero .bob.d1{animation-delay:.4s}.hero .bob.d2{animation-delay:.8s}
@@ -71,7 +71,7 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
 
 /* course */
 .seg{display:flex;background:#fff;border-radius:14px;padding:4px;gap:4px;box-shadow:0 2px 0 var(--line)}
-.seg button{flex:1;border:0;background:none;border-radius:10px;padding:10px 2px;font-weight:800;font-size:clamp(13px,3.8vw,15px);color:var(--sub);cursor:pointer;min-height:44px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:10px 2px;font-weight:800;font-size:13px;font-size:clamp(13px,3.8vw,15px);color:var(--sub);cursor:pointer;min-height:44px}
 .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .seg-note{font-size:12.5px;color:var(--sub);margin:8px 2px 0;min-height:1.4em;line-height:1.6}
 .course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
@@ -94,12 +94,12 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
 .qtag rt{color:#fff;opacity:.85}
 .qtimer{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 0}
 .qtimer i{display:block;height:100%;background:var(--accent2);width:100%}
-.qpic{width:min(46vw,180px);height:min(46vw,180px);margin:22px auto 0;display:block}
+.qpic{width:180px;width:min(46vw,180px);height:180px;height:min(46vw,180px);margin:22px auto 0;display:block}
 .qpic.pop{animation:pop .3s ease-out}
 @keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
-.qword{font-size:clamp(38px,11vw,56px);font-weight:700;margin:30px 0 4px;line-height:1.2;word-break:break-word}
-.qbig{font-size:clamp(60px,18vw,96px);font-weight:700;margin:26px 0 0;line-height:1.1}
-.qtext{font-size:clamp(16px,4.4vw,19px);font-weight:800;color:var(--sub);margin-top:6px;line-height:1.8;text-wrap:balance}
+.qword{font-size:38px;font-size:clamp(38px,11vw,56px);font-weight:700;margin:30px 0 4px;line-height:1.2;word-break:break-word}
+.qbig{font-size:60px;font-size:clamp(60px,18vw,96px);font-weight:700;margin:26px 0 0;line-height:1.1}
+.qtext{font-size:16px;font-size:clamp(16px,4.4vw,19px);font-weight:800;color:var(--sub);margin-top:6px;line-height:1.8;text-wrap:balance}
 .qtext rt{font-size:.55em}
 .say{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:#E8F2FC;color:#2F5F9E;border-radius:999px;font-weight:800;font-size:15px;padding:8px 16px;min-height:44px;cursor:pointer;margin-top:8px}
 .say svg{width:22px;height:22px}
@@ -107,9 +107,9 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
 .say.big svg{width:30px;height:30px}
 .say:active{transform:translateY(2px)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.opt{min-height:66px;border:0;border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--line),0 6px 12px rgba(36,50,74,.05);font-weight:700;font-size:clamp(19px,5.2vw,24px);color:var(--ink);cursor:pointer;padding:8px 10px;line-height:1.25;word-break:break-word;font-family:inherit;transition:transform .08s}
+.opt{min-height:66px;border:0;border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--line),0 6px 12px rgba(36,50,74,.05);font-weight:700;font-size:19px;font-size:clamp(19px,5.2vw,24px);color:var(--ink);cursor:pointer;padding:8px 10px;line-height:1.25;word-break:break-word;font-family:inherit;transition:transform .08s}
 .opt.en{font-family:'Andika','M PLUS Rounded 1c',sans-serif}
-.opt.ja{font-weight:800;font-size:clamp(16px,4.4vw,20px)}
+.opt.ja{font-weight:800;font-size:16px;font-size:clamp(16px,4.4vw,20px)}
 .opt.ja rt{font-size:.55em}
 .opt:active{transform:translateY(3px)}
 .opt.ok{background:var(--ok);color:#fff;box-shadow:0 4px 0 #157049}
@@ -123,17 +123,22 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
 .opts.pics .opt.ok,.opts.pics .opt.ng{color:var(--ink)}
 .opts.pics .opt.ok{background:#E6F6EE;box-shadow:0 0 0 4px var(--ok)}
 .opts.pics .opt.ng{background:#FDE8E8;box-shadow:0 0 0 4px var(--ng)}
-.opts.letters .opt{font-size:clamp(34px,10vw,46px);min-height:84px}
+.opts.letters .opt{font-size:34px;font-size:clamp(34px,10vw,46px);min-height:84px}
 /* spelling */
 .slots{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
-.sword{display:flex;flex-wrap:nowrap;justify-content:center;gap:4px;--w:min(44px,calc((100vw - 28px - (var(--n) - 1) * 4px) / var(--n)))}
-.slot{width:var(--w);height:52px;flex:none;border-radius:10px;border:2px dashed var(--line);background:var(--bg);display:grid;place-items:center;font-size:min(32px,calc(var(--w) * .72));font-weight:700;color:var(--ink);cursor:pointer;padding:0;font-family:'Andika',sans-serif}
+.sword{display:flex;flex-wrap:nowrap;justify-content:center;gap:4px;--w:calc((100vw - 28px - (var(--n) - 1) * 4px) / var(--n))}
+.slot{width:var(--w);max-width:44px;height:52px;flex:none;border-radius:10px;border:2px dashed var(--line);background:var(--bg);display:grid;place-items:center;font-size:24px;font-weight:700;color:var(--ink);cursor:pointer;padding:0;font-family:'Andika',sans-serif}
 .slot.f{border-style:solid;border-color:#B9C6D6;background:#fff}
+/* 枠の幅は、画面の幅を文字数でわった幅（いちばん大きくて44px。max-width で止めるので、CSS の min() が使えない古いブラウザでも同じになる）。
+   文字の大きさは、min() が使えるブラウザだけ枠に合わせる。使えないときは上の24px */
+@supports (width:min(1px,2px)){
+  .slot{font-size:min(32px,calc(var(--w) * .72))}
+}
 .slot.given{border-style:solid;border-color:var(--line);background:#F4EEDF;color:var(--sub);cursor:default}
 .slot.ok{border-color:var(--ok);background:#E6F6EE}
 .slot.ng{border-color:var(--ng);background:#FDE8E8}
 .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
-.tile{width:clamp(44px,12.5vw,56px);height:clamp(48px,13vw,60px);border:0;border-radius:12px;background:#fff;box-shadow:0 4px 0 var(--line);font-size:clamp(24px,7.4vw,32px);font-weight:700;color:var(--ink);cursor:pointer;font-family:'Andika',sans-serif}
+.tile{width:44px;width:clamp(44px,12.5vw,56px);height:48px;height:clamp(48px,13vw,60px);border:0;border-radius:12px;background:#fff;box-shadow:0 4px 0 var(--line);font-size:24px;font-size:clamp(24px,7.4vw,32px);font-weight:700;color:var(--ink);cursor:pointer;font-family:'Andika',sans-serif}
 .tile:disabled{opacity:.25;cursor:default;box-shadow:none}
 .tile:active{transform:translateY(3px)}
 .sprow{display:flex;gap:10px;margin-top:14px}
@@ -196,8 +201,8 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--sub)}
 .wcell.sel{border-color:var(--accent2);background:#FFF1DE}
 .wcell.np{justify-content:center;min-height:110px}
 .wcell.np .w{font-size:16px}
-.qword.l1{font-size:clamp(28px,8.6vw,48px)}.qword.l2{font-size:clamp(22px,6.6vw,42px)}
-.opt.en.l1{font-size:clamp(16px,4.6vw,22px)}.opt.en.l2{font-size:clamp(13px,3.7vw,19px)}
+.qword.l1{font-size:28px;font-size:clamp(28px,8.6vw,48px)}.qword.l2{font-size:22px;font-size:clamp(22px,6.6vw,42px)}
+.opt.en.l1{font-size:16px;font-size:clamp(16px,4.6vw,22px)}.opt.en.l2{font-size:13px;font-size:clamp(13px,3.7vw,19px)}
 .fb-word .w.l1{font-size:24px}.fb-word .w.l2{font-size:19px}
 .wcell .w.l1{font-size:13px}.wcell .w.l2{font-size:11px}
 .zinfo .nm.l1{font-size:24px}.zinfo .nm.l2{font-size:19px}
@@ -794,8 +799,19 @@ window.addEventListener('error', function (e) {
     if (document.getElementById('err-box')) return;
     var d = document.createElement('div');
     d.id = 'err-box';
-    d.setAttribute('style', 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff;border:3px solid #E0484B;border-radius:12px;padding:10px 12px;font:13px/1.6 sans-serif;color:#24324A;box-shadow:0 6px 18px rgba(0,0,0,.2)');
-    d.textContent = 'このブラウザでは、うまく動かないところがあります。 / This browser could not run part of the game. (' + (e.message || 'error') + ' / ' + navigator.userAgent + ')';
+    d.setAttribute('role', 'alert');
+    d.setAttribute('style', 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff;border:3px solid #E0484B;border-radius:12px;padding:8px 44px 8px 12px;font:14px/1.6 sans-serif;color:#24324A;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer');
+    var m = document.createElement('div');
+    m.textContent = 'うまく うごかない ところが あるよ。ページを よみこみなおして みてね。なおらないときは、この がめんを おうちの ひとに みせてね。';
+    var s = document.createElement('div');
+    s.setAttribute('style', 'font-size:11px;line-height:1.4;color:#647089;margin-top:4px;word-break:break-all');
+    s.textContent = 'This browser could not run part of the game. (' + (e.message || 'error') + ' / ' + navigator.userAgent + ')';
+    var x = document.createElement('button');
+    x.setAttribute('aria-label', 'とじる');
+    x.setAttribute('style', 'position:absolute;right:2px;top:2px;width:40px;height:40px;border:0;background:none;font-size:22px;color:#647089;cursor:pointer');
+    x.textContent = '×';
+    d.appendChild(m); d.appendChild(s); d.appendChild(x);
+    d.addEventListener('click', function () { d.parentNode && d.parentNode.removeChild(d); });   // どこをタップしても消える（遊べるときに、ボタンをかくしたままにしない）
     document.body.appendChild(d);
   } catch (x) { }
 });
@@ -873,11 +889,12 @@ function audioCtx() {
 }
 ['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (store.d.sound) audioCtx(); unlockSpeech(); }, { capture: true, passive: true }));
 // iPhone の Safari は、さいしょの読み上げをタップの中で始めないと鳴らさないことがある。さいしょのタップで、音のない読み上げをして使えるようにしておく
-let speechUnlocked = false;
+let speechUnlocked = false, unlockAt = 0;
 function unlockSpeech() {
   if (speechUnlocked || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
   speechUnlocked = true;
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { }
+  unlockAt = Date.now();
 }
 function playNotes(kind) {
   const t = actx.currentTime + .01;
@@ -888,7 +905,8 @@ function playNotes(kind) {
     const peak = kind === 'ng' ? .06 : kind === 'tap' ? .05 : .16;
     g.gain.setValueAtTime(.0001, t + dt); g.gain.exponentialRampToValueAtTime(peak, t + dt + .02);
     g.gain.exponentialRampToValueAtTime(.0001, t + dt + .24);
-    o.connect(g).connect(actx.destination); o.start(t + dt); o.stop(t + dt + .26);
+    o.connect(g); g.connect(actx.destination);   // 古い Safari（webkitAudioContext）は connect() が何も返さないので、1つずつつなぐ
+    o.start(t + dt); o.stop(t + dt + .26);
   });
 }
 function beep(kind) {
@@ -914,7 +932,8 @@ const canSpeak = () => TTS && (!voicesKnown || !!enVoice);
 function say(text, force) {
   if (!canSpeak() || (!force && !store.d.sound)) return;
   try {
-    speechSynthesis.cancel();
+    // 音のない読み上げ（unlockSpeech）の直後は cancel しない（すぐあとの読み上げが鳴らない端末があるため）
+    if (Date.now() - unlockAt > 1000) speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = enVoice ? enVoice.lang : 'en-US'; if (enVoice) u.voice = enVoice;
     u.rate = .8; u.pitch = 1;
