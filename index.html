@@ -856,6 +856,9 @@ const store = {
   save() { try { localStorage.setItem(this.key, JSON.stringify(this.d)); } catch (e) { } },
 };
 store.load();
+// いまの画面。読み上げの声の一覧を、ページを開いた直後にすぐ返すブラウザ（iPhone の Safari など）では、
+// 下の loadVoices がすぐ動いてこれを読むので、ここで先に用意しておく（後ろで宣言すると、そこでプログラムが止まる）
+let curScreen = 'title';
 
 /* ---------- sound（効果音） ---------- */
 let actx = null;
@@ -1274,7 +1277,6 @@ function wordSvg(id, cls = 'wi') {
 }
 
 /* ---------- screens ---------- */
-let curScreen = 'title';
 function show(id) {
   curScreen = id;
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === 'scr-' + id));
